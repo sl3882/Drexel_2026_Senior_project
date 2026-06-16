@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "description": "Score support rules for candidates from different fields that appear near each other in the document layout.",
+  "support_rules": [
+    {
+      "support_id": "cusip_near_isin_candidate",
+      "description": "CUSIP candidates receive support from nearby ISIN candidates in the same identifier area.",
+      "source_field": "cusip",
+      "target_field": "isin",
+      "proximity": {
+        "same_table": true,
+        "same_block": true,
+        "max_order_distance": 2
+      },
+      "score": 0.1,
+      "reason": "nearby_identifier_candidate"
+    },
+    {
+      "support_id": "isin_near_cusip_candidate",
+      "description": "ISIN candidates receive support from nearby CUSIP candidates in the same identifier area.",
+      "source_field": "isin",
+      "target_field": "cusip",
+      "proximity": {
+        "same_table": true,
+        "same_block": true,
+        "max_order_distance": 2
+      },
+      "score": 0.1,
+      "reason": "nearby_identifier_candidate"
+    },
+    {
+      "support_id": "issuer_near_security_title_candidate",
+      "description": "Issuer candidates receive support from nearby security-title candidates.",
+      "source_field": "issuer_name",
+      "target_field": "security_description",
+      "proximity": {
+        "same_table": true,
+        "same_block": true,
+        "max_order_distance": 3
+      },
+      "source_filters": {
+        "score_reasons": [
+          "clean_short_legal_entity_name"
+        ]
+      },
+      "score": 0.08,
+      "reason": "nearby_security_title_candidate"
+    },
+    {
+      "support_id": "security_title_near_issuer_candidate",
+      "description": "Security-title candidates receive support from nearby issuer candidates.",
+      "source_field": "security_description",
+      "target_field": "issuer_name",
+      "proximity": {
+        "same_table": true,
+        "same_block": true,
+        "max_order_distance": 3
+      },
+      "score": 0.05,
+      "reason": "nearby_issuer_candidate"
+    },
+    {
+      "support_id": "coupon_near_security_title_candidate",
+      "description": "Coupon candidates receive support from nearby high-confidence security-title candidates.",
+      "source_field": "coupon_rate",
+      "target_field": "security_description",
+      "proximity": {
+        "same_table": true,
+        "same_block": true,
+        "max_order_distance": 3
+      },
+      "score": 0.25,
+      "support_score_curve": {
+        "start_score": 0.6,
+        "full_score": 0.9,
+        "exponent": 2.0
+      },
+      "reason": "nearby_high_confidence_security_title_candidate"
+    },
+    {
+      "support_id": "security_title_near_coupon_candidate",
+      "description": "Security-title candidates receive light support from nearby high-confidence coupon candidates.",
+      "source_field": "security_description",
+      "target_field": "coupon_rate",
+      "proximity": {
+        "same_table": true,
+        "same_block": true,
+        "max_order_distance": 3
+      },
+      "score": 0.05,
+      "support_score_curve": {
+        "start_score": 0.6,
+        "full_score": 0.9,
+        "exponent": 2.0
+      },
+      "reason": "nearby_high_confidence_coupon_candidate"
+    },
+    {
+      "support_id": "maturity_near_security_title_candidate",
+      "description": "Maturity candidates receive support from nearby high-confidence security-title candidates.",
+      "source_field": "maturity_date",
+      "target_field": "security_description",
+      "proximity": {
+        "same_table": true,
+        "same_block": true,
+        "max_order_distance": 3
+      },
+      "score": 0.2,
+      "support_score_curve": {
+        "start_score": 0.6,
+        "full_score": 0.9,
+        "exponent": 2.0
+      },
+      "reason": "nearby_high_confidence_security_title_candidate"
+    },
+    {
+      "support_id": "full_maturity_date_matches_security_title_year",
+      "description": "Full-date maturity candidates receive strong support when they match a nearby high-confidence year-only maturity candidate from a security title.",
+      "source_field": "maturity_date",
+      "target_field": "maturity_date",
+      "value_relation": "full_date_matches_year_candidate",
+      "proximity": {
+        "same_table": true,
+        "same_block": true,
+        "max_order_distance": 8
+      },
+      "score": 0.75,
+      "support_score_curve": {
+        "start_score": 0.7,
+        "full_score": 0.9,
+        "exponent": 2.0
+      },
+      "reason": "full_date_matches_security_title_year_candidate"
+    },
+    {
+      "support_id": "direct_mature_on_date_matches_security_description_year",
+      "description": "Direct mature-on full-date candidates receive limited support when their year matches a high-confidence security description due year anywhere in the document.",
+      "source_field": "maturity_date",
+      "target_field": "security_description",
+      "value_relation": "full_date_matches_security_description_year",
+      "source_filters": {
+        "candidate_kinds": [
+          "mature_on_date"
+        ]
+      },
+      "proximity": {
+        "anywhere": true
+      },
+      "score": 0.12,
+      "support_score_curve": {
+        "start_score": 0.85,
+        "full_score": 0.95,
+        "exponent": 2.0
+      },
+      "reason": "mature_on_date_matches_security_description_year"
+    },
+    {
+      "support_id": "security_title_near_maturity_candidate",
+      "description": "Security-title candidates receive light support from nearby high-confidence maturity candidates.",
+      "source_field": "security_description",
+      "target_field": "maturity_date",
+      "proximity": {
+        "same_table": true,
+        "same_block": true,
+        "max_order_distance": 3
+      },
+      "score": 0.05,
+      "support_score_curve": {
+        "start_score": 0.6,
+        "full_score": 0.9,
+        "exponent": 2.0
+      },
+      "reason": "nearby_high_confidence_maturity_candidate"
+    },
+    {
+      "support_id": "issue_size_near_security_title_candidate",
+      "description": "Issue-size candidates receive modest support from nearby high-confidence security-title candidates.",
+      "source_field": "issue_size",
+      "target_field": "security_description",
+      "proximity": {
+        "same_table": true,
+        "same_block": true,
+        "max_order_distance": 3
+      },
+      "score": 0.08,
+      "support_score_curve": {
+        "start_score": 0.6,
+        "full_score": 0.9,
+        "exponent": 2.0
+      },
+      "reason": "nearby_high_confidence_security_title_candidate"
+    }
+  ]
+}

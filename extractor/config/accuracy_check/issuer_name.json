@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "field_name": "issuer_name",
+  "display_name": "Issuer",
+  "target": "Issuer legal name",
+  "accuracy_check_required": true,
+  "minimum_score_without_check": 0.9,
+  "task": "Check whether the selected value is the legal name of the company issuing the security. Return valid only if the excerpt supports the selected value as the Company or Issuer, including Company, as Issuer. If the securities are guaranteed, the issuer is still the issuing Company/Issuer, not the Guarantor. Return invalid for trustee, agent, registrar, depositary, guarantor, underwriter, jurisdiction phrases, sentence fragments, or generic terms such as the Company.",
+  "excerpt": {
+    "window_char_budget": 1800,
+    "max_excerpt_chars": 4500
+  }
+}

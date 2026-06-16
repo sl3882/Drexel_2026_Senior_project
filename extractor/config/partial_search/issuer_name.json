@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "field_name": "issuer_name",
+  "display_name": "Issuer",
+  "target": "Issuer legal name",
+  "task": "Extract the legal name of the company issuing the security. Prefer the entity labeled Company or Issuer, including Company, as Issuer. If the securities are guaranteed, still return the issuing Company/Issuer, not the Guarantor. Prefer a standalone legal name in the top title/cover area only when its role is Company or Issuer. Do not return trustee, agent, registrar, depositary, guarantor, underwriter, bookrunner, dealer, table-party names, jurisdiction phrases, sentence fragments, or generic terms such as the Company. If no issuer legal name is present in the excerpt, return absent.",
+  "candidate_limit": 10,
+  "excerpt": {
+    "window_char_budget": 1200,
+    "max_excerpt_chars": 6000
+  }
+}

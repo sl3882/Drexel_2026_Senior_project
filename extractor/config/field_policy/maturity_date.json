@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "field_name": "maturity_date",
+  "description": "Final maturity date or maturity year of the security.",
+  "scoring": {
+    "minimum_resolve_score": 0.6,
+    "strong_candidate_score": 0.9,
+    "signals": [
+      {
+        "signal_id": "full_month_date_value",
+        "description": "Candidate contains a full month-name date.",
+        "regex": "\\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}\\b",
+        "score": 0.08
+      },
+      {
+        "signal_id": "numeric_date_value",
+        "description": "Candidate contains a numeric date.",
+        "regex": "\\b(?:\\d{1,2}/\\d{1,2}/\\d{2,4}|\\d{4}-\\d{1,2}-\\d{1,2})\\b",
+        "score": 0.07
+      },
+      {
+        "signal_id": "year_value",
+        "description": "Candidate contains a plausible maturity year.",
+        "regex": "\\b(?:20\\d{2}|21\\d{2})\\b",
+        "score": 0.02
+      },
+      {
+        "signal_id": "stated_maturity_label",
+        "description": "Candidate appears near Stated Maturity or Stated Maturity Date wording.",
+        "regex": "\\bStated\\s+Maturity(?:\\s+Date)?\\b",
+        "score": 0.26
+      },
+      {
+        "signal_id": "maturity_date_label",
+        "description": "Candidate appears near an explicit Maturity Date label or defined term.",
+        "regex": "\\bMaturity\\s+Date\\b|\\(\\s*(?:the\\s+)?[\"'\\u201c\\u201d]?Maturity\\s+Date[\"'\\u201c\\u201d]?\\s*\\)",
+        "score": 0.2
+      },
+      {
+        "signal_id": "direct_stated_maturity_date_label",
+        "description": "Candidate is directly attached to a Stated Maturity or Maturity Date label.",
+        "regex": "\\b(?:Stated\\s+Maturity(?:\\s+Date)?|Maturity\\s+Date)\\s*:?\\s*(?:\\|\\s*)?(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}\\b|\\b(?:Stated\\s+Maturity(?:\\s+Date)?|Maturity\\s+Date)\\s*:?\\s*(?:\\|\\s*)?(?:\\d{1,2}/\\d{1,2}/\\d{2,4}|\\d{4}-\\d{1,2}-\\d{1,2})\\b",
+        "score": 0.52
+      },
+      {
+        "signal_id": "labeled_maturity_candidate_kind",
+        "description": "Candidate was found by a maturity-label strategy.",
+        "scope": "source_metadata",
+        "regex": "\\bcandidate_kind:labeled_maturity_date\\b|\\bcandidate_kind:defined_maturity_date\\b",
+        "score": 0.09
+      },
+      {
+        "signal_id": "mature_on_context",
+        "description": "Candidate appears near direct mature-on wording.",
+        "regex": "\\b(?:mature|matures|will\\s+mature|shall\\s+mature)\\s+on\\b",
+        "score": 0.38
+      },
+      {
+        "signal_id": "mature_on_date_candidate_kind",
+        "description": "Candidate was found by the direct mature-on date strategy.",
+        "scope": "source_metadata",
+        "regex": "\\bcandidate_kind:mature_on_date\\b",
+        "score": 0.34
+      },
+      {
+        "signal_id": "principal_payment_context",
+        "description": "Candidate appears in principal due, payable, or payment-on context.",
+        "regex": "\\bprincipal\\s+(?:sum|amount)\\b.{0,260}?\\b(?:due\\s+and\\s+payable|payable|due|paid)\\s+on\\b|\\bpromises\\s+to\\s+pay\\b.{0,360}?\\bprincipal\\s+(?:sum|amount)\\b",
+        "score": 0.24
+      },
+      {
+        "signal_id": "principal_payment_candidate_kind",
+        "description": "Candidate was found by a principal-payment maturity strategy.",
+        "scope": "source_metadata",
+        "regex": "\\bcandidate_kind:principal_payment_maturity_date\\b",
+        "score": 0.13
+      },
+      {
+        "signal_id": "notes_due_title",
+        "description": "Candidate appears in a notes-due security title.",
+        "regex": "\\b(?:\\d+(?:\\.\\d+)?%\\s+)?(?:(?:First|Second)\\s+Lien\\s+)?(?:Senior\\s+)?(?:Secured\\s+|Unsecured\\s+|Subordinated\\s+)?Notes?\\s+due\\s+(?:20\\d{2}|21\\d{2})\\b",
+        "score": 0.45
+      },
+      {
+        "signal_id": "notes_due_full_date_title",
+        "description": "Candidate appears in a notes, bonds, or debentures due-date security title.",
+        "regex": "\\b(?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Convertible|Exchangeable|Senior|Junior|Secured|Unsecured|Subordinated|Guaranteed|Guarantee|Priority|Fixed[-\\s]+Rate|Floating[-\\s]+Rate|Fixed[-\\s]+to[-\\s]+Fixed|Reset|Rate)\\s+)*(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}\\b",
+        "score": 0.34
+      },
+      {
+        "signal_id": "fixed_to_fixed_notes_due_full_date_title",
+        "description": "Candidate appears in a fixed-to-fixed notes, bonds, or debentures due-date security title.",
+        "regex": "\\b(?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?i:Fixed)[-\\s]+(?i:to)[-\\s]+(?i:Fixed)\\s+(?:(?i:Reset)\\s+)?(?i:Rate)\\s+(?:(?i:Junior)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)*(?i:Notes?|Bonds?|Debentures?)(?:,?\\s+(?i:Series)\\s+[A-Z0-9-]+)?\\s+(?i:due)\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}\\b",
+        "score": 0.45
+      },
+      {
+        "signal_id": "capital_notes_due_title",
+        "description": "Candidate appears in a Limited Recourse Capital Notes due-year title.",
+        "regex": "\\b(?:\\d+(?:\\.\\d+)?%\\s+)?(?:Fixed\\s+Rate\\s+Reset\\s+)?Limited\\s+Recourse\\s+Capital\\s+Notes(?:,?\\s+Series\\s+\\d+)?(?:\\s+\\([^)]+\\))*\\s+due\\s+(?:20\\d{2}|21\\d{2})\\b",
+        "score": 0.45
+      },
+      {
+        "signal_id": "security_title_maturity_year_candidate_kind",
+        "description": "Candidate was found as a year inside a security-title due phrase.",
+        "scope": "source_metadata",
+        "regex": "\\bcandidate_kind:security_title_maturity_year\\b",
+        "score": 0.13
+      },
+      {
+        "signal_id": "security_title_full_maturity_date_candidate_kind",
+        "description": "Candidate was found as a full date inside a security-title due phrase.",
+        "scope": "source_metadata",
+        "regex": "\\bcandidate_kind:security_title_full_maturity_date\\b",
+        "score": 0.21
+      },
+      {
+        "signal_id": "security_context",
+        "description": "Candidate appears near notes or securities context.",
+        "regex": "\\b(?:Notes?|Securities)\\b",
+        "score": 0.02
+      }
+    ],
+    "flags": []
+  },
+  "resolution": {
+    "multi_value": {
+      "allowed": true,
+      "max_values": 10,
+      "overflow_reason": "too_many_high_score_maturity_candidates"
+    },
+    "sort": [
+      "score_desc",
+      "full_date_desc",
+      "stated_maturity_context_desc",
+      "maturity_date_context_desc",
+      "principal_payment_context_desc",
+      "security_title_context_desc",
+      "preferred_source_desc",
+      "earlier_order_asc"
+    ]
+  }
+}

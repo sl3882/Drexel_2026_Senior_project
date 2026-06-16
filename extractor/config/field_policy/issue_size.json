@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "field_name": "issue_size",
+  "description": "Aggregate principal amount or issuance size of the security.",
+  "scoring": {
+    "minimum_resolve_score": 0.6,
+    "strong_candidate_score": 0.85,
+    "signals": [
+      {
+        "signal_id": "large_currency_amount",
+        "description": "Candidate contains a large currency amount.",
+        "regex": "(?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\b\\d{1,3}(?:,\\d{3})+\\s+(?:U\\.S\\.\\s+)?dollars\\b",
+        "score": 0.06
+      },
+      {
+        "signal_id": "institutional_issue_size_amount",
+        "description": "Candidate amount is large enough to look like an issuance or series amount rather than a denomination.",
+        "regex": "(?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?(?:\\d{1,3},)?\\d{3},\\d{3},\\d{3}(?:\\.\\d+)?|\\b\\d{1,3}(?:,\\d{3}){2,}\\s+(?:U\\.S\\.\\s+)?dollars\\b",
+        "score": 0.18
+      },
+      {
+        "signal_id": "aggregate_principal_amount_context",
+        "description": "Candidate appears with aggregate principal amount wording.",
+        "scope": "region",
+        "regex": "\\baggregate\\s+(?:initial\\s+)?principal\\s+amount\\b",
+        "score": 0.3
+      },
+      {
+        "signal_id": "aggregate_principal_limit_context",
+        "description": "Candidate appears in a series-size limit clause using aggregate principal amount language.",
+        "scope": "region",
+        "regex": "\\b(?:limited\\s+to|not\\s+to\\s+exceed|up\\s+to)\\b.{0,140}?\\baggregate\\s+(?:initial\\s+)?principal\\s+amount\\b|\\baggregate\\s+(?:initial\\s+)?principal\\s+amount\\b.{0,140}?\\b(?:not\\s+to\\s+exceed|limited\\s+to|up\\s+to)\\b",
+        "score": 0.22
+      },
+      {
+        "signal_id": "authenticated_delivered_series_limit_context",
+        "description": "Candidate appears in the series-level clause limiting Notes or Securities authenticated and delivered.",
+        "scope": "region",
+        "regex": "\\baggregate\\s+(?:initial\\s+)?principal\\s+amount\\s+of\\s+(?:the\\s+)?(?:Notes?|Securities)\\s+that\\s+may\\s+be\\s+(?:authenticated\\s+and\\s+delivered|issued|offered)\\b.{0,360}?\\b(?:initially\\s+)?(?:limited\\s+to|not\\s+to\\s+exceed|up\\s+to)\\b|\\b(?:initially\\s+)?(?:limited\\s+to|not\\s+to\\s+exceed|up\\s+to)\\b.{0,360}?\\baggregate\\s+(?:initial\\s+)?principal\\s+amount\\s+of\\s+(?:the\\s+)?(?:Notes?|Securities)\\b",
+        "score": 0.26
+      },
+      {
+        "signal_id": "principal_amount_label",
+        "description": "Candidate appears near a direct principal-amount label.",
+        "scope": "region",
+        "regex": "\\b(?:Principal\\s+Amount|Total\\s+Principal\\s+Amount|Initial\\s+Principal\\s+Amount)\\s*:?",
+        "score": 0.2
+      },
+      {
+        "signal_id": "principal_sum_clause",
+        "description": "Candidate appears in a principal-sum clause.",
+        "regex": "\\bprincipal\\s+sum\\s+of\\b",
+        "score": 0.28
+      },
+      {
+        "signal_id": "issued_in_amount_context",
+        "description": "Candidate appears with issued-in-an-amount language.",
+        "scope": "region",
+        "regex": "\\bissued?\\b.{0,120}?\\bin\\s+(?:an\\s+)?aggregate\\s+(?:initial\\s+)?principal\\s+amount\\b",
+        "score": 0.22
+      },
+      {
+        "signal_id": "aggregate_principal_clause_candidate_kind",
+        "description": "Candidate was found by an aggregate-principal clause strategy.",
+        "scope": "source_metadata",
+        "regex": "\\bcandidate_kind:aggregate_principal_clause_amount\\b",
+        "score": 0.18
+      },
+      {
+        "signal_id": "aggregate_principal_amount_list_candidate_kind",
+        "description": "Candidate was found in an aggregate-principal amount list for multiple note series.",
+        "scope": "source_metadata",
+        "regex": "\\bcandidate_kind:aggregate_principal_amount_list\\b",
+        "score": 0.18
+      },
+      {
+        "signal_id": "respectively_amount_list_context",
+        "description": "Candidate appears in a respectively clause that assigns amounts to multiple securities.",
+        "scope": "region",
+        "regex": "\\brespectively\\b",
+        "score": 0.12
+      },
+      {
+        "signal_id": "principal_sum_clause_candidate_kind",
+        "description": "Candidate was found by a principal-sum payment clause strategy.",
+        "scope": "source_metadata",
+        "regex": "\\bcandidate_kind:principal_sum_clause_amount\\b",
+        "score": 0.25
+      },
+      {
+        "signal_id": "registered_face_amount_context",
+        "description": "Candidate appears as a registered face amount near the top of the security.",
+        "regex": "\\bREGISTERED\\b\\s*(?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?",
+        "score": 0.35
+      },
+      {
+        "signal_id": "security_face_amount_candidate_kind",
+        "description": "Candidate was found from a title or face-of-security amount region.",
+        "scope": "source_metadata",
+        "regex": "\\bcandidate_kind:(?:cover_title_amount|debt_title_issue_size_amount|labeled_principal_amount)\\b",
+        "score": 0.12
+      },
+      {
+        "signal_id": "debt_title_issue_size_candidate_kind",
+        "description": "Candidate was found as a currency amount prefixed to a debt security title.",
+        "scope": "source_metadata",
+        "regex": "\\bcandidate_kind:debt_title_issue_size_amount\\b",
+        "score": 0.24
+      },
+      {
+        "signal_id": "security_title_context",
+        "description": "Candidate appears near a security title.",
+        "scope": "region",
+        "regex": "\\b(?:Notes?\\s+due\\s+\\d{4}|Limited\\s+Recourse\\s+Capital\\s+Notes|Securities)\\b",
+        "score": 0.04
+      },
+      {
+        "signal_id": "offering_or_sale_context",
+        "description": "Candidate appears near offering, issuance, sale, or registration language.",
+        "scope": "region",
+        "regex": "\\b(?:offering\\s+of|issuance\\s+of|issued\\s+and\\s+sold|initially\\s+issued|registered)\\b",
+        "score": 0.1
+      },
+      {
+        "signal_id": "authorized_or_limited_amount_context",
+        "description": "Candidate appears with initially limited or authorized principal amount language.",
+        "scope": "region",
+        "regex": "\\b(?:initially\\s+limited\\s+to|authorized\\s+principal\\s+amount|limited\\s+in\\s+aggregate\\s+principal\\s+amount)\\b",
+        "score": 0.12
+      },
+      {
+        "signal_id": "holder_or_payment_threshold_context",
+        "description": "Candidate appears in holder payment method or ownership threshold language rather than series-size language.",
+        "scope": "region",
+        "regex": "\\bHolders?\\s+holding\\b.{0,160}?\\b(?:less\\s+than|more\\s+than|at\\s+least|or\\s+less|or\\s+more)\\b|\\b(?:less\\s+than|more\\s+than|at\\s+least)\\b.{0,120}?\\b(?:Holders?|beneficial\\s+holder|payment|check\\s+mailed|wire\\s+transfer)\\b",
+        "score": -0.36
+      },
+      {
+        "signal_id": "trading_price_threshold_context",
+        "description": "Candidate appears in trading-price threshold language rather than issue-size language.",
+        "scope": "region",
+        "regex": "\\bTrading\\s+Price\\b.{0,180}?\\b(?:per\\s+[$\\u20ac\\u00a3]?\\s?1,000|at\\s+least|less\\s+than|greater\\s+than)\\b|\\b(?:per\\s+[$\\u20ac\\u00a3]?\\s?1,000|at\\s+least|less\\s+than|greater\\s+than)\\b.{0,180}?\\bTrading\\s+Price\\b",
+        "score": -0.34
+      },
+      {
+        "signal_id": "redemption_or_default_threshold_context",
+        "description": "Candidate appears in redemption-limit, repurchase, or default-threshold language rather than issue-size language.",
+        "scope": "region",
+        "regex": "\\b(?:Partial\\s+Redemption\\s+Limit|may\\s+be\\s+repurchased|repurchase|default\\s+with\\s+respect\\s+to|principal\\s+amount\\s+in\\s+excess)\\b",
+        "score": -0.3
+      },
+      {
+        "signal_id": "denomination_or_multiple_context",
+        "description": "Candidate appears in denomination or permitted-multiple language rather than issue-size language.",
+        "scope": "region",
+        "regex": "\\b(?:minimum\\s+denominations?|authorized\\s+denominations?|integral\\s+multiple|multiples?\\s+of|denomination\\s+of)\\b",
+        "score": -0.34
+      },
+      {
+        "signal_id": "table_amount_context",
+        "description": "Candidate appears with table-style amount wording.",
+        "scope": "region",
+        "regex": "\\b(?:Amount|Principal|Aggregate)\\b.{0,80}?\\b(?:Notes?|Securities|Principal)\\b",
+        "score": 0.03
+      }
+    ],
+    "flags": []
+  },
+  "resolution": {
+    "minimum_unscaled_amount": 100000,
+    "multi_value": {
+      "allowed": true,
+      "max_values": 10,
+      "near_strong_score_delta": 0.05,
+      "overflow_reason": "too_many_high_score_issue_size_candidates"
+    },
+    "sort": [
+      "score_desc",
+      "aggregate_principal_context_desc",
+      "label_context_desc",
+      "security_title_context_desc",
+      "preferred_source_desc",
+      "earlier_order_asc"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "field_name": "governing_law",
+  "description": "Governing law, choice-of-law, and jurisdiction-specific legal-rule clauses.",
+  "scoring": {
+    "minimum_resolve_score": 0.6,
+    "strong_candidate_score": 0.9,
+    "signals": [
+      {
+        "signal_id": "governing_law_heading",
+        "description": "Candidate appears near explicit Governing Law or Choice of Law wording.",
+        "regex": "\\b(?:Governing\\s+Law|Choice\\s+of\\s+Law)\\b",
+        "score": 0.12
+      },
+      {
+        "signal_id": "governed_by_phrase",
+        "description": "Candidate contains governed-by legal wording.",
+        "regex": "\\b(?:shall\\s+be|will\\s+be|is|are)?\\s*governed\\s+by\\b",
+        "score": 0.24
+      },
+      {
+        "signal_id": "active_govern_instrument_phrase",
+        "description": "Candidate uses active govern wording that applies a law clause to the instrument or security.",
+        "regex": "\\b(?:shall|will)?\\s*govern\\s+(?:this|the|such|any)?\\s*(?:Security|Securities|Note|Notes|Indenture|Supplemental\\s+Indenture|Agreement|instrument)\\b",
+        "score": 0.2
+      },
+      {
+        "signal_id": "construed_in_accordance_phrase",
+        "description": "Candidate contains construed or interpreted in accordance with law wording.",
+        "regex": "\\b(?:construed|interpreted)\\s+in\\s+accordance\\s+with\\s+(?:the\\s+)?laws?\\s+of\\b",
+        "score": 0.22
+      },
+      {
+        "signal_id": "laws_of_jurisdiction_phrase",
+        "description": "Candidate references the laws of a jurisdiction.",
+        "regex": "\\blaws?\\s+of\\s+(?:the\\s+)?(?:State|Commonwealth|Province|Federal\\s+Republic|Republic|United\\s+States|England|Wales|Germany|Canada|New\\s+York|Delaware|Pennsylvania)\\b",
+        "score": 0.12
+      },
+      {
+        "signal_id": "state_law_form",
+        "description": "Candidate uses the standard law of the State or Commonwealth of a named jurisdiction form.",
+        "regex": "\\blaws?\\s+of\\s+(?:the\\s+)?(?:State|Commonwealth)\\s+of\\s+[A-Z][A-Za-z]+(?:\\s+[A-Z][A-Za-z]+)?\\b",
+        "score": 0.16
+      },
+      {
+        "signal_id": "jurisdiction_name_reference",
+        "description": "Candidate contains a recognized jurisdiction name commonly used in governing-law clauses.",
+        "regex": "\\b(?:New\\s+York|Delaware|Pennsylvania|England|Wales|Germany|Canada|Ontario|California|Texas|Illinois)\\b",
+        "score": 0.1
+      },
+      {
+        "signal_id": "instrument_subject_context",
+        "description": "Candidate applies the law clause to the instrument, indenture, notes, securities, or agreement itself.",
+        "regex": "\\b(?:Indenture|Supplemental\\s+Indenture|Notes?|Securities|Agreement|this\\s+instrument|this\\s+Note)\\b",
+        "score": 0.08
+      },
+      {
+        "signal_id": "conflict_of_laws_carveout",
+        "description": "Candidate contains conflict-of-laws exclusion wording, a common governing-law clause companion.",
+        "regex": "\\b(?:without\\s+giving\\s+effect\\s+to|excluding|without\\s+regard\\s+to)\\b.{0,120}\\bconflicts?\\s+of\\s+laws?\\b|\\bconflicts?\\s+of\\s+laws?\\b.{0,120}\\b(?:principles|rules)\\b",
+        "score": 0.08
+      },
+      {
+        "signal_id": "transfer_disposition_context",
+        "description": "Candidate is tied to transfers, pledges, dispositions, assignments, or similar transaction actions.",
+        "regex": "\\b(?:transfers?|pledges?|dispositions?|assignment|assignments)\\b",
+        "score": 0.08
+      },
+      {
+        "signal_id": "collateral_context",
+        "description": "Candidate is tied to collateral, lien, pledge, mortgage, or security-interest wording.",
+        "regex": "\\b(?:collateral|security\\s+interest|pledge|lien|mortgage)\\b",
+        "score": 0.08
+      },
+      {
+        "signal_id": "subordination_context",
+        "description": "Candidate is tied to subordination wording.",
+        "regex": "\\b(?:subordination|subordinated)\\b",
+        "score": 0.08
+      },
+      {
+        "signal_id": "governing_law_candidate_kind",
+        "description": "Candidate was found by a governing-law-specific search strategy.",
+        "scope": "source_metadata",
+        "regex": "\\bcandidate_kind:(?:governing_law_heading_clause|governed_by_clause|construed_in_accordance_clause|laws_of_jurisdiction_clause|transfer_disposition_governing_law_clause|collateral_governing_law_clause|subordination_governing_law_clause)\\b",
+        "score": 0.06
+      }
+    ],
+    "flags": []
+  },
+  "resolution": {
+    "multi_value": {
+      "allowed": true,
+      "max_values": 10,
+      "overflow_reason": "too_many_high_score_governing_law_candidates"
+    },
+    "sort": [
+      "score_desc",
+      "governing_law_context_desc",
+      "specificity_desc",
+      "preferred_source_desc",
+      "earlier_order_asc"
+    ]
+  }
+}

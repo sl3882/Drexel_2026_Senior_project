@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "field_name": "business_day_text",
+  "description": "Extract the selected Business Day or Legal Holiday clause from the selected region.",
+  "value_regexes": [
+    "((?:\\bA\\s+)?[\"'\\u201c\\u201d]?\\s*Legal\\s+Holiday\\s*[\"'\\u201c\\u201d]?\\s+(?:is|means|shall\\s+mean)\\b[^.]*\\.(?:\\s*[^.]*\\bLegal\\s+Holiday\\b[^.]*\\.)?)",
+    "([\"'\\u201c\\u201d]?\\s*Business\\s+Days?\\s*[\"'\\u201c\\u201d]?\\s+(?:means|shall\\s+mean|has\\s+the\\s+meaning|shall\\s+have\\s+the\\s+meaning)\\b[^.]*\\.)",
+    "(Legal\\s+Holiday\\b[^.]*\\.)"
+  ]
+}

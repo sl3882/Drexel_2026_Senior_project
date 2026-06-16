@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "field_name": "issue_size",
+  "display_name": "Issue Size",
+  "target": "Aggregate issue amount",
+  "task": "Extract the total aggregate principal amount initially authorized, issued, offered, authenticated, or delivered for the note series as a whole. Do not return holder thresholds, payment-method thresholds, trading-price thresholds, redemption limits, default thresholds, denominations, permitted multiples, fees, conversion amounts, interest amounts, or incidental monetary values, even if those clauses use principal amount or aggregate principal amount wording. If no series-level issue size is present in the excerpt, return absent.",
+  "candidate_limit": 10,
+  "excerpt": {
+    "window_char_budget": 1000,
+    "max_excerpt_chars": 5500
+  }
+}

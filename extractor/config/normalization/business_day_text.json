@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "field_name": "business_day_text",
+  "description": "Normalize extracted Business Day clause text.",
+  "rules": [
+    {
+      "rule_id": "collapse_whitespace",
+      "regex": "\\s+",
+      "replacement": " "
+    },
+    {
+      "rule_id": "trim_outer_punctuation",
+      "regex": "^[\\s,;:]+|[\\s,;:]+$",
+      "replacement": ""
+    }
+  ]
+}

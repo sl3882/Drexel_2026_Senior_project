@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "field": "issue_size",
+  "description": "Loose candidate finders for aggregate issue size or principal amount.",
+  "candidate_finders": [
+    {
+      "strategy_id": "issue_size_from_principal_amount_label",
+      "description": "Capture amounts near explicit principal-amount labels.",
+      "search_mode": "regex_near_label",
+      "search_region": "all_blocks",
+      "label_patterns": [
+        "\\bPrincipal\\s+Amount\\s*:?",
+        "\\bAggregate\\s+(?:Initial\\s+)?Principal\\s+Amount\\s*:?",
+        "\\bTotal\\s+Principal\\s+Amount\\s*:?",
+        "\\bInitial\\s+Principal\\s+Amount\\s*:?"
+      ],
+      "match_regexes": [
+        "^\\s*((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)",
+        "^\\s*(\\d{1,3}(?:,\\d{3})+\\s+(?:U\\.S\\.\\s+)?dollars)"
+      ],
+      "relation": "same_block_after_label",
+      "window_chars": 220,
+      "candidate_kind": "labeled_principal_amount",
+      "base_reason": "issue_size_from_principal_amount_label",
+      "priority": 100
+    },
+    {
+      "strategy_id": "issue_size_from_debt_title_amount",
+      "description": "Capture issue-size amounts directly prefixed to debt security titles.",
+      "search_mode": "block_regex",
+      "search_region": "first_120_blocks",
+      "prefilter_terms": [
+        "notes",
+        "bonds",
+        "debentures",
+        "due"
+      ],
+      "match_regexes": [
+        "((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)\\s+(?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?:Convertible|Exchangeable|Guaranteed|Senior|Subordinated|Secured|Unsecured|Fixed\\s+Rate|Floating\\s+Rate|Reset|First\\s+Lien|Second\\s+Lien)\\s+){0,8}(?:Notes?|Bonds?|Debentures?)\\s+due\\s+(?:20\\d{2}|21\\d{2})",
+        "((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)\\s+(?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:Fixed\\s+Rate\\s+Reset\\s+)?Limited\\s+Recourse\\s+Capital\\s+Notes"
+      ],
+      "candidate_kind": "debt_title_issue_size_amount",
+      "base_reason": "issue_size_from_debt_title_amount",
+      "priority": 98
+    },
+    {
+      "strategy_id": "issue_size_from_aggregate_principal_clause",
+      "description": "Capture amounts from aggregate principal amount clauses.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "aggregate principal",
+        "principal amount"
+      ],
+      "match_regexes": [
+        "\\baggregate\\s+(?:initial\\s+)?principal\\s+amount\\s+of\\s+(?:the\\s+)?(?:Notes?|Securities)\\s+that\\s+may\\s+be\\s+(?:authenticated\\s+and\\s+delivered|issued|offered)\\b.{0,180}?\\b(?:initially\\s+)?(?:limited\\s+to|not\\s+to\\s+exceed|up\\s+to)\\s+((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)",
+        "\\b(?:initially\\s+)?(?:limited\\s+to|not\\s+to\\s+exceed|up\\s+to)\\s+((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)\\b.{0,180}?\\baggregate\\s+(?:initial\\s+)?principal\\s+amount\\s+of\\s+(?:the\\s+)?(?:Notes?|Securities)\\b",
+        "\\baggregate\\s+(?:initial\\s+)?principal\\s+amount\\s+(?:of|to|equal\\s+to)\\s+((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)",
+        "\\bissued?\\s+(?:the\\s+)?(?:Notes?|Securities)?\\s*in\\s+(?:an\\s+)?aggregate\\s+(?:initial\\s+)?principal\\s+amount\\s+(?:of|to)\\s+((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)"
+      ],
+      "candidate_kind": "aggregate_principal_clause_amount",
+      "base_reason": "issue_size_from_aggregate_principal_clause",
+      "priority": 95
+    },
+    {
+      "strategy_id": "issue_size_from_aggregate_principal_amount_list",
+      "description": "Capture all amounts from aggregate-principal amount lists for multiple note series.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_mode": "all",
+      "prefilter_terms": [
+        "aggregate principal amount",
+        "respectively"
+      ],
+      "match_regexes": [
+        "((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)"
+      ],
+      "candidate_kind": "aggregate_principal_amount_list",
+      "base_reason": "issue_size_from_aggregate_principal_amount_list",
+      "priority": 94
+    },
+    {
+      "strategy_id": "issue_size_from_principal_sum_clause",
+      "description": "Capture amounts from principal-sum payment clauses.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "principal sum"
+      ],
+      "match_regexes": [
+        "\\bprincipal\\s+sum\\s+of\\s+((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)"
+      ],
+      "candidate_kind": "principal_sum_clause_amount",
+      "base_reason": "issue_size_from_principal_sum_clause",
+      "priority": 90
+    },
+    {
+      "strategy_id": "issue_size_from_cover_title_amount",
+      "description": "Capture title-page amounts that appear next to the security title.",
+      "search_mode": "block_regex",
+      "search_region": "first_40_blocks",
+      "match_regexes": [
+        "((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)\\s+(?:\\d+(?:\\.\\d+)?%\\s+)?(?:(?:First|Second)\\s+Lien\\s+)?(?:Senior\\s+)?(?:Secured\\s+|Unsecured\\s+|Subordinated\\s+)?Notes?\\s+due\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}",
+        "((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)\\s+(?:\\d+(?:\\.\\d+)?%\\s+)?(?:(?:First|Second)\\s+Lien\\s+)?(?:Senior\\s+)?(?:Secured\\s+|Unsecured\\s+|Subordinated\\s+)?Notes?\\s+due\\s+\\d{4}",
+        "((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)\\s+(?:\\d+(?:\\.\\d+)?%\\s+)?(?:Fixed\\s+Rate\\s+Reset\\s+)?Limited\\s+Recourse\\s+Capital\\s+Notes"
+      ],
+      "candidate_kind": "cover_title_amount",
+      "base_reason": "issue_size_from_cover_title_amount",
+      "priority": 85
+    },
+    {
+      "strategy_id": "issue_size_from_offering_amount_context",
+      "description": "Capture amounts near offering, issuance, or sale context.",
+      "search_mode": "regex_near_phrase",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "offering",
+        "issuance",
+        "issued and sold",
+        "initially issued",
+        "registered"
+      ],
+      "phrase_patterns": [
+        "\\boffering\\s+of\\b",
+        "\\bissuance\\s+of\\b",
+        "\\bissued\\s+and\\s+sold\\b",
+        "\\binitially\\s+issued\\b",
+        "\\bregistered\\b"
+      ],
+      "match_regexes": [
+        "((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)",
+        "(\\d{1,3}(?:,\\d{3})+\\s+(?:U\\.S\\.\\s+)?dollars)"
+      ],
+      "direction": "both",
+      "window_chars": 220,
+      "candidate_kind": "offering_amount_context",
+      "base_reason": "issue_size_from_offering_amount_context",
+      "priority": 55
+    },
+    {
+      "strategy_id": "issue_size_loose_currency_amount",
+      "description": "Capture loose large currency amounts so low-score candidates remain visible.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "$",
+        "us$",
+        "c$",
+        "ca$",
+        "\u20ac",
+        "\u00a3",
+        "dollars"
+      ],
+      "match_regexes": [
+        "((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)",
+        "(\\d{1,3}(?:,\\d{3})+\\s+(?:U\\.S\\.\\s+)?dollars)"
+      ],
+      "candidate_kind": "loose_currency_amount",
+      "base_reason": "issue_size_loose_currency_amount",
+      "priority": 10
+    }
+  ]
+}

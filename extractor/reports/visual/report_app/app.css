@@ -1,0 +1,220 @@
+body {
+  margin: 0;
+  color: #0f1113;
+  background: #f5f5f4;
+  overflow: hidden;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.layer-summary-page {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 26px;
+  width: min(1280px, calc(100vw - 48px));
+  min-height: calc(100vh - 48px);
+  margin: 24px auto;
+}
+
+.layer-summary-sidebar {
+  padding-top: 0;
+}
+
+.layer-sidebar-title {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  margin: 22px 0 32px;
+  padding: 0 18px;
+  border-radius: 8px;
+  color: #fff;
+  background: #102d35;
+  font-size: 16px;
+  font-weight: 760;
+}
+
+.layer-step-control {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.layer-step-nav {
+  position: relative;
+  display: grid;
+  gap: 26px;
+  padding-left: 8px;
+}
+
+.layer-step-nav::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 22px;
+  width: 3px;
+  background: #177b62;
+}
+
+.layer-step-nav-item {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 22px;
+  align-items: center;
+  min-height: 34px;
+  color: #111;
+  cursor: pointer;
+}
+
+.layer-step-nav-item.is-skipped {
+  color: rgba(17, 17, 17, 0.48);
+}
+
+.layer-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: #fff;
+  background: #177b62;
+  font-size: 14px;
+  font-weight: 760;
+}
+
+.layer-step-nav-item.is-skipped .layer-step-number {
+  background: #7d878d;
+}
+
+.layer-summary-main {
+  min-height: calc(100vh - 48px);
+  padding: 28px;
+  border: 1px solid #d9cdbb;
+  border-radius: 8px;
+  background: #efece6;
+  box-shadow: 0 12px 28px rgba(30, 22, 10, 0.08);
+}
+
+.layer-summary-header,
+.layer-step-pane-header {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.layer-description-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 28px;
+}
+
+.layer-description-card {
+  min-height: 118px;
+  padding: 20px;
+  border: 1px solid #ded2c2;
+  border-radius: 8px;
+  background: #fffdf9;
+}
+
+.layer-description-title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 760;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.layer-description-title span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 31px;
+  min-height: 22px;
+  border-radius: 999px;
+  background: #eef4f2;
+  font-size: 10px;
+}
+
+.layer-description-card p {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.layer-step-pane-region {
+  position: relative;
+}
+
+.layer-step-pane {
+  display: none;
+}
+
+.layer-step-title {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.layer-step-pane.is-empty {
+  display: block;
+}
+
+.layer-summary-empty {
+  color: rgba(17, 17, 17, 0.58);
+  font-size: 14px;
+}
+
+#layer-step-0:checked ~ .layer-summary-main .layer-step-pane-0,
+#layer-step-1:checked ~ .layer-summary-main .layer-step-pane-1,
+#layer-step-2:checked ~ .layer-summary-main .layer-step-pane-2,
+#layer-step-3:checked ~ .layer-summary-main .layer-step-pane-3,
+#layer-step-4:checked ~ .layer-summary-main .layer-step-pane-4,
+#layer-step-5:checked ~ .layer-summary-main .layer-step-pane-5,
+#layer-step-6:checked ~ .layer-summary-main .layer-step-pane-6,
+#layer-step-7:checked ~ .layer-summary-main .layer-step-pane-7,
+#layer-step-8:checked ~ .layer-summary-main .layer-step-pane-8,
+#layer-step-9:checked ~ .layer-summary-main .layer-step-pane-9,
+#layer-step-10:checked ~ .layer-summary-main .layer-step-pane-10,
+#layer-step-11:checked ~ .layer-summary-main .layer-step-pane-11,
+#layer-step-12:checked ~ .layer-summary-main .layer-step-pane-12,
+#layer-step-13:checked ~ .layer-summary-main .layer-step-pane-13,
+#layer-step-14:checked ~ .layer-summary-main .layer-step-pane-14,
+#layer-step-15:checked ~ .layer-summary-main .layer-step-pane-15 {
+  display: block;
+}
+
+@media (max-width: 920px) {
+  .layer-summary-page {
+    grid-template-columns: 1fr;
+    width: calc(100vw - 24px);
+    margin: 12px auto;
+  }
+
+  .layer-summary-main {
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .layer-description-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .layer-step-title {
+    font-size: 32px;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "field_name": "governing_law",
+  "display_name": "Governing Law",
+  "target": "Governing law clause",
+  "task": "Check whether the selected value is a governing-law clause for the instrument, notes, securities, collateral, disposition, or subordination. Return valid only if the excerpt states what law governs something legally relevant to the instrument. Return invalid for generic jurisdiction references, venue language, addresses, trustee clauses, or unrelated legal boilerplate.",
+  "excerpt": {
+    "window_char_budget": 1800,
+    "max_excerpt_chars": 4500
+  }
+}

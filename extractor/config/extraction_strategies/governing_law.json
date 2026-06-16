@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "field": "governing_law",
+  "description": "Loose candidate finders for governing-law and choice-of-law clauses.",
+  "candidate_finders": [
+    {
+      "strategy_id": "governing_law_heading_clause",
+      "description": "Capture the governing-law clause immediately after explicit Governing Law or Choice of Law headings.",
+      "search_mode": "regex_near_phrase",
+      "search_region": "all_blocks",
+      "phrase_patterns": [
+        "\\b(?:Governing\\s+Law|Choice\\s+of\\s+Law)\\b"
+      ],
+      "direction": "after",
+      "window_chars": 1100,
+      "match_regexes": [
+        "((?:THIS|This|The|Each|All|Any)[^.;]{0,700}\\b(?:shall\\s+be|will\\s+be|is|are)\\s+governed\\s+by\\b[^.;]{0,700}[.;]?)",
+        "((?:THIS|This|The|Each|All|Any)[^.;]{0,900}\\b(?:construed|interpreted)\\s+in\\s+accordance\\s+with\\s+(?:the\\s+)?laws?\\s+of\\b[^.;]{0,500}[.;]?)",
+        "([^.;]{0,260}\\b(?:shall\\s+be|will\\s+be|is|are)\\s+governed\\s+by\\s+and\\s+construed\\s+in\\s+accordance\\s+with\\b[^.;]{0,700}[.;]?)"
+      ],
+      "candidate_kind": "governing_law_heading_clause",
+      "base_reason": "governing_law_heading_clause",
+      "priority": 100
+    },
+    {
+      "strategy_id": "governed_by_clause",
+      "description": "Capture clauses using governed-by legal wording.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "governed by"
+      ],
+      "match_regexes": [
+        "([^.;]{0,260}\\b(?:shall\\s+be|will\\s+be|is|are)\\s+governed\\s+by\\b[^.;]{0,620}[.;]?)",
+        "([^.;]{0,260}\\bgoverned\\s+by\\s+and\\s+construed\\s+in\\s+accordance\\s+with\\b[^.;]{0,620}[.;]?)"
+      ],
+      "candidate_kind": "governed_by_clause",
+      "base_reason": "governed_by_clause",
+      "priority": 95
+    },
+    {
+      "strategy_id": "construed_in_accordance_clause",
+      "description": "Capture clauses using construed-in-accordance legal wording.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "construed in accordance",
+        "interpreted in accordance"
+      ],
+      "match_regexes": [
+        "([^.;]{0,260}\\bconstrued\\s+in\\s+accordance\\s+with\\s+(?:the\\s+)?laws?\\s+of\\b[^.;]{0,620}[.;]?)",
+        "([^.;]{0,260}\\binterpreted\\s+in\\s+accordance\\s+with\\s+(?:the\\s+)?laws?\\s+of\\b[^.;]{0,620}[.;]?)"
+      ],
+      "candidate_kind": "construed_in_accordance_clause",
+      "base_reason": "construed_in_accordance_clause",
+      "priority": 90
+    },
+    {
+      "strategy_id": "laws_of_jurisdiction_clause",
+      "description": "Capture broad laws-of-jurisdiction clauses for low-score fallback candidates.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "laws of",
+        "law of"
+      ],
+      "match_regexes": [
+        "([^.;]{0,220}\\blaws?\\s+of\\s+(?:the\\s+)?(?:State|Commonwealth|Province|Federal\\s+Republic|Republic|United\\s+States|England|Wales|Germany|Canada|New\\s+York|Delaware|Pennsylvania)\\b[^.;]{0,520}[.;]?)"
+      ],
+      "candidate_kind": "laws_of_jurisdiction_clause",
+      "base_reason": "laws_of_jurisdiction_clause",
+      "priority": 70
+    },
+    {
+      "strategy_id": "transfer_disposition_governing_law_clause",
+      "description": "Capture governing-law clauses tied to transfers, pledges, or dispositions.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "transfer",
+        "pledge",
+        "disposition",
+        "assignment"
+      ],
+      "match_regexes": [
+        "([^.;]{0,260}\\b(?:transfers?|pledges?|dispositions?|assignment|assignments)\\b[^.;]{0,340}\\b(?:governed\\s+by|laws?\\s+of)\\b[^.;]{0,520}[.;]?)"
+      ],
+      "candidate_kind": "transfer_disposition_governing_law_clause",
+      "base_reason": "transfer_disposition_governing_law_clause",
+      "priority": 65
+    },
+    {
+      "strategy_id": "collateral_governing_law_clause",
+      "description": "Capture governing-law clauses tied to collateral, liens, pledges, or security interests.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "collateral",
+        "security interest",
+        "pledge",
+        "lien",
+        "mortgage"
+      ],
+      "match_regexes": [
+        "([^.;]{0,260}\\b(?:collateral|security\\s+interest|pledge|lien|mortgage)\\b[^.;]{0,340}\\b(?:governed\\s+by|laws?\\s+of)\\b[^.;]{0,520}[.;]?)"
+      ],
+      "candidate_kind": "collateral_governing_law_clause",
+      "base_reason": "collateral_governing_law_clause",
+      "priority": 60
+    },
+    {
+      "strategy_id": "subordination_governing_law_clause",
+      "description": "Capture governing-law clauses tied to subordination provisions.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "subordination",
+        "subordinated"
+      ],
+      "match_regexes": [
+        "([^.;]{0,260}\\b(?:subordination|subordinated)\\b[^.;]{0,340}\\b(?:governed\\s+by|laws?\\s+of)\\b[^.;]{0,520}[.;]?)"
+      ],
+      "candidate_kind": "subordination_governing_law_clause",
+      "base_reason": "subordination_governing_law_clause",
+      "priority": 60
+    }
+  ]
+}

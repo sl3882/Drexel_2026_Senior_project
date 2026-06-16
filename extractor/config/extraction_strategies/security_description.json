@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "field": "security_description",
+  "description": "Loose candidate finders for the security title or description.",
+  "candidate_finders": [
+    {
+      "strategy_id": "security_from_cover_title",
+      "description": "Capture security titles near the beginning of the exhibit.",
+      "search_mode": "block_regex",
+      "search_region": "first_40_blocks",
+      "match_regexes": [
+        "((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Convertible|Exchangeable|Senior|Junior|Secured|Unsecured|Subordinated|Guaranteed|Guarantee|Priority|Fixed[-\\s]+Rate|Floating[-\\s]+Rate|Fixed[-\\s]+to[-\\s]+Fixed|Reset|Rate)\\s+)*(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}|20\\d{2}|21\\d{2}))",
+        "((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)?\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?\\s+\\d+(?:\\.\\d+)?\\s*%\\s+(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)?(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4})",
+        "((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)?(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4})",
+        "(?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)?\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?\\s+((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)?(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:20\\d{2}|21\\d{2}))",
+        "((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?i:Fixed)[-\\s]+(?i:to)[-\\s]+(?i:Fixed)\\s+(?:(?i:Reset)\\s+)?(?i:Rate)\\s+(?:(?i:Junior)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)*(?i:Notes?|Bonds?|Debentures?)(?:,?\\s+(?i:Series)\\s+[A-Z0-9-]+)?\\s+(?i:due)\\s+(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}|20\\d{2}|21\\d{2}))",
+        "((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)?(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:20\\d{2}|21\\d{2}))",
+        "((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:Fixed)\\s+(?i:Rate)\\s+(?i:Reset)\\s+)?(?i:Limited)\\s+(?i:Recourse)\\s+(?i:Capital)\\s+(?i:Notes)(?:,?\\s+(?i:NVCC))?(?:,?\\s+(?i:Series)\\s+\\d+)?(?:\\s+\\((?:[^()]|\\([^()]*\\))*\\))?(?:\\s+(?i:due)\\s+(?:20\\d{2}|21\\d{2}))?)",
+        "((?i:Class)\\s+[A-Z0-9-]+\\s+\\d+(?:\\.\\d+)?\\s*%\\s+.{0,80}?(?i:Asset)[-\\s]+(?i:Backed)\\s+(?i:Notes?))"
+      ],
+      "candidate_kind": "cover_security_title",
+      "base_reason": "security_from_cover_title",
+      "priority": 100
+    },
+    {
+      "strategy_id": "security_from_labeled_security_description",
+      "description": "Capture security titles near explicit security-description labels.",
+      "search_mode": "regex_near_label",
+      "search_region": "all_blocks",
+      "label_patterns": [
+        "\\bTitle\\s+of\\s+(?:the\\s+)?Securities\\s*:?",
+        "\\bDescription\\s+of\\s+(?:the\\s+)?(?:Notes?|Securities)\\s*:?",
+        "\\bDesignation\\s*:?",
+        "\\bSecurity\\s*:?",
+        "\\bSecurities\\s*:?"
+      ],
+      "match_regexes": [
+        "^\\s*((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Convertible|Exchangeable|Senior|Junior|Secured|Unsecured|Subordinated|Guaranteed|Guarantee|Priority|Fixed[-\\s]+Rate|Floating[-\\s]+Rate|Fixed[-\\s]+to[-\\s]+Fixed|Reset|Rate)\\s+)*(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}|20\\d{2}|21\\d{2}))",
+        "^\\s*((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)?\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?\\s+\\d+(?:\\.\\d+)?\\s*%\\s+(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)?(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4})",
+        "^\\s*((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)?(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4})",
+        "^\\s*((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?i:Fixed)[-\\s]+(?i:to)[-\\s]+(?i:Fixed)\\s+(?:(?i:Reset)\\s+)?(?i:Rate)\\s+(?:(?i:Junior)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)*(?i:Notes?|Bonds?|Debentures?)(?:,?\\s+(?i:Series)\\s+[A-Z0-9-]+)?\\s+(?i:due)\\s+(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}|20\\d{2}|21\\d{2}))",
+        "^\\s*((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)?(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:20\\d{2}|21\\d{2}))",
+        "^\\s*((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:Fixed)\\s+(?i:Rate)\\s+(?i:Reset)\\s+)?(?i:Limited)\\s+(?i:Recourse)\\s+(?i:Capital)\\s+(?i:Notes)(?:,?\\s+(?i:NVCC))?(?:,?\\s+(?i:Series)\\s+\\d+)?(?:\\s+\\((?:[^()]|\\([^()]*\\))*\\))?(?:\\s+(?i:due)\\s+(?:20\\d{2}|21\\d{2}))?)",
+        "^\\s*((?i:Class)\\s+[A-Z0-9-]+\\s+\\d+(?:\\.\\d+)?\\s*%\\s+.{0,80}?(?i:Asset)[-\\s]+(?i:Backed)\\s+(?i:Notes?))"
+      ],
+      "relation": "same_block_after_label",
+      "window_chars": 260,
+      "candidate_kind": "labeled_security_title",
+      "base_reason": "security_from_labeled_security_description",
+      "priority": 95
+    },
+    {
+      "strategy_id": "security_from_all_blocks_notes_due",
+      "description": "Capture debt security titles wherever they recur in the exhibit.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "notes due",
+        "note due",
+        "bonds due",
+        "bond due",
+        "debentures due",
+        "debenture due"
+      ],
+      "match_regexes": [
+        "((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Convertible|Exchangeable|Senior|Junior|Secured|Unsecured|Subordinated|Guaranteed|Guarantee|Priority|Fixed[-\\s]+Rate|Floating[-\\s]+Rate|Fixed[-\\s]+to[-\\s]+Fixed|Reset|Rate)\\s+)*(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}|20\\d{2}|21\\d{2}))",
+        "((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)?\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?\\s+\\d+(?:\\.\\d+)?\\s*%\\s+(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)?(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4})",
+        "((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)?(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4})",
+        "((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?i:Fixed)[-\\s]+(?i:to)[-\\s]+(?i:Fixed)\\s+(?:(?i:Reset)\\s+)?(?i:Rate)\\s+(?:(?i:Junior)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)*(?i:Notes?|Bonds?|Debentures?)(?:,?\\s+(?i:Series)\\s+[A-Z0-9-]+)?\\s+(?i:due)\\s+(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}|20\\d{2}|21\\d{2}))",
+        "((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)?(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:20\\d{2}|21\\d{2}))"
+      ],
+      "candidate_kind": "notes_due_security_title",
+      "base_reason": "security_from_all_blocks_notes_due",
+      "priority": 80
+    },
+    {
+      "strategy_id": "security_from_capital_notes_title",
+      "description": "Capture Limited Recourse Capital Notes titles.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "capital notes"
+      ],
+      "match_regexes": [
+        "((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:Fixed)\\s+(?i:Rate)\\s+(?i:Reset)\\s+)?(?i:Limited)\\s+(?i:Recourse)\\s+(?i:Capital)\\s+(?i:Notes)(?:,?\\s+(?i:NVCC))?(?:,?\\s+(?i:Series)\\s+\\d+)?(?:\\s+\\((?:[^()]|\\([^()]*\\))*\\))?(?:\\s+(?i:due)\\s+(?:20\\d{2}|21\\d{2}))?)"
+      ],
+      "candidate_kind": "capital_notes_security_title",
+      "base_reason": "security_from_capital_notes_title",
+      "priority": 75
+    },
+    {
+      "strategy_id": "security_loose_security_terms",
+      "description": "Capture loose security-title shaped text so low-score candidates remain visible.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "notes",
+        "bonds",
+        "debentures",
+        "certificates",
+        "capital notes"
+      ],
+      "source_filters": {
+        "max_text_length": 700,
+        "reject_sentence_like": false
+      },
+      "match_regexes": [
+        "((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Convertible|Exchangeable|Senior|Junior|Secured|Unsecured|Subordinated|Guaranteed|Guarantee|Priority|Fixed[-\\s]+Rate|Floating[-\\s]+Rate|Fixed[-\\s]+to[-\\s]+Fixed|Reset|Rate)\\s+)*(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}|20\\d{2}|21\\d{2}))",
+        "((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)?\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?\\s+\\d+(?:\\.\\d+)?\\s*%\\s+.{0,80}?\\b(?i:Notes?|Bonds?|Debentures?|Certificates?)\\b\\s+(?i:due)\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4})",
+        "((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?i:Fixed)[-\\s]+(?i:to)[-\\s]+(?i:Fixed)\\s+(?:(?i:Reset)\\s+)?(?i:Rate)\\s+(?:(?i:Junior)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)*(?i:Notes?|Bonds?|Debentures?)(?:,?\\s+(?i:Series)\\s+[A-Z0-9-]+)?\\s+(?i:due)\\s+(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}|20\\d{2}|21\\d{2}))",
+        "((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:20\\d{2}|21\\d{2}))",
+        "((?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?i:Capital)\\s+(?i:Notes)(?:,?\\s+(?i:Series)\\s+\\d+)?(?:\\s+\\((?:[^()]|\\([^()]*\\))*\\))?(?:\\s+(?i:due)\\s+(?:20\\d{2}|21\\d{2}))?)",
+        "((?:\\b(?i:Class)\\s+[A-Z0-9-]+\\s+)?\\d+(?:\\.\\d+)?\\s*%\\s+.{0,80}?\\b(?i:Notes?|Bonds?|Debentures?|Certificates?)\\b)",
+        "((?i:Class)\\s+[A-Z0-9-]+\\s+.{0,80}?\\b(?i:Notes?|Bonds?|Debentures?|Certificates?)\\b)"
+      ],
+      "candidate_kind": "loose_security_title",
+      "base_reason": "security_loose_security_terms",
+      "priority": 10
+    }
+  ]
+}

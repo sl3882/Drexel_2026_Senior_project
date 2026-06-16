@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "field": "maturity_date",
+  "description": "Loose candidate finders for stated maturity dates and maturity years.",
+  "candidate_finders": [
+    {
+      "strategy_id": "maturity_from_stated_maturity_label_block",
+      "description": "Capture dates from explicit Stated Maturity or Maturity Date label blocks.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "stated maturity",
+        "maturity date"
+      ],
+      "match_regexes": [
+        "\\b(?:Stated\\s+Maturity(?:\\s+Date)?|Maturity\\s+Date)\\s*:?\\s*(?:\\|\\s*)?([A-Z][a-z]+\\s+\\d{1,2},\\s+\\d{4})",
+        "\\b(?:Stated\\s+Maturity(?:\\s+Date)?|Maturity\\s+Date)\\s*:?\\s*(?:\\|\\s*)?(\\d{1,2}/\\d{1,2}/\\d{2,4})",
+        "\\b(?:Stated\\s+Maturity(?:\\s+Date)?|Maturity\\s+Date)\\s*:?\\s*(?:\\|\\s*)?(\\d{4}-\\d{1,2}-\\d{1,2})"
+      ],
+      "candidate_kind": "labeled_maturity_date",
+      "base_reason": "maturity_from_stated_maturity_label_block",
+      "priority": 105
+    },
+    {
+      "strategy_id": "maturity_from_stated_maturity_label",
+      "description": "Capture dates near explicit stated-maturity labels.",
+      "search_mode": "regex_near_label",
+      "search_region": "all_blocks",
+      "label_patterns": [
+        "\\bStated\\s+Maturity\\s+Date\\s*:?",
+        "\\bStated\\s+Maturity\\s*:?",
+        "\\bMaturity\\s+Date\\s*:?"
+      ],
+      "match_regexes": [
+        "^\\s*([A-Z][a-z]+\\s+\\d{1,2},\\s+\\d{4})",
+        "^\\s*(\\d{1,2}/\\d{1,2}/\\d{2,4})",
+        "^\\s*(\\d{4}-\\d{1,2}-\\d{1,2})"
+      ],
+      "relation": "same_block_after_label",
+      "window_chars": 180,
+      "candidate_kind": "labeled_maturity_date",
+      "base_reason": "maturity_from_stated_maturity_label",
+      "priority": 100
+    },
+    {
+      "strategy_id": "maturity_from_defined_maturity_date_clause",
+      "description": "Capture dates directly defined as the Maturity Date.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "maturity date"
+      ],
+      "match_regexes": [
+        "([A-Z][a-z]+\\s+\\d{1,2},\\s+\\d{4})\\s+\\(\\s*(?:the\\s+)?[\"'\\u201c\\u201d]?Maturity\\s+Date[\"'\\u201c\\u201d]?\\s*\\)",
+        "(\\d{1,2}/\\d{1,2}/\\d{2,4})\\s+\\(\\s*(?:the\\s+)?[\"'\\u201c\\u201d]?Maturity\\s+Date[\"'\\u201c\\u201d]?\\s*\\)"
+      ],
+      "candidate_kind": "defined_maturity_date",
+      "base_reason": "maturity_from_defined_maturity_date_clause",
+      "priority": 95
+    },
+    {
+      "strategy_id": "maturity_from_mature_on_clause",
+      "description": "Capture dates after direct mature-on wording.",
+      "search_mode": "regex_near_phrase",
+      "search_region": "all_blocks",
+      "phrase_patterns": [
+        "\\bmature\\s+on\\b",
+        "\\bwill\\s+mature\\s+on\\b",
+        "\\bshall\\s+mature\\s+on\\b"
+      ],
+      "match_regexes": [
+        "^\\s*([A-Z][a-z]+\\s+\\d{1,2},\\s+\\d{4})",
+        "^\\s*(\\d{1,2}/\\d{1,2}/\\d{2,4})",
+        "^\\s*(\\d{4}-\\d{1,2}-\\d{1,2})"
+      ],
+      "direction": "after",
+      "window_chars": 120,
+      "candidate_kind": "mature_on_date",
+      "base_reason": "maturity_from_mature_on_clause",
+      "priority": 90
+    },
+    {
+      "strategy_id": "maturity_from_principal_payment_clause",
+      "description": "Capture dates from principal due, payable, or payment clauses.",
+      "search_mode": "regex_near_phrase",
+      "search_region": "all_blocks",
+      "phrase_patterns": [
+        "\\bprincipal\\s+(?:sum|amount)\\b.{0,220}?\\b(?:due\\s+and\\s+payable|payable|due|paid)\\s+on\\b",
+        "\\bpromises\\s+to\\s+pay\\b.{0,320}?\\bprincipal\\s+(?:sum|amount)\\b.{0,220}?\\bon\\b"
+      ],
+      "match_regexes": [
+        "^\\s*([A-Z][a-z]+\\s+\\d{1,2},\\s+\\d{4})",
+        "^\\s*(\\d{1,2}/\\d{1,2}/\\d{2,4})",
+        "^\\s*(\\d{4}-\\d{1,2}-\\d{1,2})"
+      ],
+      "direction": "after",
+      "window_chars": 160,
+      "candidate_kind": "principal_payment_maturity_date",
+      "base_reason": "maturity_from_principal_payment_clause",
+      "priority": 85
+    },
+    {
+      "strategy_id": "maturity_from_security_title_full_date",
+      "description": "Capture full maturity dates embedded in debt-security titles.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "notes due",
+        "note due",
+        "bonds due",
+        "bond due",
+        "debentures due",
+        "debenture due",
+        "capital notes"
+      ],
+      "match_regexes": [
+        "\\b(?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Convertible|Exchangeable|Senior|Junior|Secured|Unsecured|Subordinated|Guaranteed|Guarantee|Priority|Fixed[-\\s]+Rate|Floating[-\\s]+Rate|Fixed[-\\s]+to[-\\s]+Fixed|Reset|Rate)\\s+)*(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+((?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4})\\b",
+        "\\b(?:\\d+(?:\\.\\d+)?\\s*%\\s+)?(?i:Fixed)[-\\s]+(?i:to)[-\\s]+(?i:Fixed)\\s+(?:(?i:Reset)\\s+)?(?i:Rate)\\s+(?:(?i:Junior)\\s+)?(?:(?i:Senior)\\s+)?(?:(?i:Secured|Unsecured|Subordinated)\\s+)*(?i:Notes?|Bonds?|Debentures?)(?:,?\\s+(?i:Series)\\s+[A-Z0-9-]+)?\\s+(?i:due)\\s+((?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4})\\b",
+        "\\b(?:\\d+(?:\\.\\d+)?%\\s+)?(?:Fixed\\s+Rate\\s+Reset\\s+)?Limited\\s+Recourse\\s+Capital\\s+Notes(?:,?\\s+Series\\s+\\d+)?(?:\\s+\\([^)]+\\))*\\s+due\\s+((?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4})\\b"
+      ],
+      "candidate_kind": "security_title_full_maturity_date",
+      "base_reason": "maturity_from_security_title_full_date",
+      "priority": 66
+    },
+    {
+      "strategy_id": "maturity_from_security_title_year",
+      "description": "Capture maturity years embedded in debt-security titles.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "notes due",
+        "note due",
+        "capital notes"
+      ],
+      "match_regexes": [
+        "\\b(?:\\d+(?:\\.\\d+)?%\\s+)?(?:(?:First|Second)\\s+Lien\\s+)?(?:Senior\\s+)?(?:Secured\\s+|Unsecured\\s+|Subordinated\\s+)?Notes?\\s+due\\s+(\\d{4})\\b",
+        "\\b(?:\\d+(?:\\.\\d+)?%\\s+)?(?:Fixed\\s+Rate\\s+Reset\\s+)?Limited\\s+Recourse\\s+Capital\\s+Notes(?:,?\\s+Series\\s+\\d+)?(?:\\s+\\([^)]+\\))*\\s+due\\s+(\\d{4})\\b"
+      ],
+      "candidate_kind": "security_title_maturity_year",
+      "base_reason": "maturity_from_security_title_year",
+      "priority": 65
+    },
+    {
+      "strategy_id": "maturity_loose_date_or_year",
+      "description": "Capture loose full dates and years so low-score maturity candidates remain visible.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "maturity",
+        "mature",
+        "notes due",
+        "note due",
+        "principal",
+        "due"
+      ],
+      "match_regexes": [
+        "([A-Z][a-z]+\\s+\\d{1,2},\\s+\\d{4})",
+        "(\\d{1,2}/\\d{1,2}/\\d{2,4})",
+        "\\b(20\\d{2}|21\\d{2})\\b"
+      ],
+      "candidate_kind": "loose_date_or_year",
+      "base_reason": "maturity_loose_date_or_year",
+      "priority": 10
+    }
+  ]
+}

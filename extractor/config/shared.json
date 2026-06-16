@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "candidate_defaults": {
+    "max_candidates_per_field": 20
+  },
+  "html_snippet_max_chars": 2048,
+  "text_normalization_replacements": {
+    "\u0091": "\u2018",
+    "\u0092": "\u2019",
+    "\u0093": "\u201c",
+    "\u0094": "\u201d",
+    "\u0095": "-",
+    "\u0096": "-",
+    "\u0097": "-"
+  },
+  "source_quality": {
+    "preferred_source_order": [
+      "label_value",
+      "table_labeled_cell",
+      "title_or_cover_block",
+      "definition_block",
+      "near_phrase_block",
+      "generic_block"
+    ]
+  },
+  "overall_confidence_thresholds": {
+    "low_overall_confidence": 0.6
+  }
+}

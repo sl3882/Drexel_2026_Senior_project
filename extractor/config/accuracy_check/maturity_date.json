@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "field_name": "maturity_date",
+  "display_name": "Maturity",
+  "target": "Maturity date or due year",
+  "task": "Check whether the selected value is the maturity date or maturity year of the security. Prefer valid support from Stated Maturity, Maturity Date, mature-on wording, principal due date, or a security title such as Notes due 2035. Return invalid for issue dates, original issue dates, indenture dates, amendment dates, redemption dates, call dates, record dates, payment dates, or historical dates.",
+  "excerpt": {
+    "window_char_budget": 1800,
+    "max_excerpt_chars": 4500
+  }
+}

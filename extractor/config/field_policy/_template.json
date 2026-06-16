@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "field_name": "example_field",
+  "description": "Human-readable description of the field.",
+  "scoring": {
+    "minimum_resolve_score": 0.6,
+    "strong_candidate_score": 0.9,
+    "signals": [
+      {
+        "signal_id": "example_positive_signal",
+        "description": "Add points when candidate has a field-specific support signal.",
+        "regex": "\\bexample\\b",
+        "score": 0.1
+      }
+    ],
+    "flags": []
+  },
+  "definition_expansion": {
+    "enabled": false,
+    "expansions": [
+      {
+        "expansion_id": "example_linked_definition_expansion",
+        "description": "Append a linked definition only when the primary candidate explicitly references it.",
+        "trigger_regex": "\\bprimary\\s+term\\b.{0,120}?\\blinked\\s+term\\b",
+        "definition_regexes": [
+          "\\blinked\\s+term\\b.{0,600}"
+        ],
+        "reason": "expanded_with_linked_definition"
+      }
+    ]
+  },
+  "resolution": {
+    "sort": [
+      "score_desc",
+      "field_specific_quality_desc",
+      "preferred_source_desc",
+      "earlier_order_asc"
+    ]
+  }
+}

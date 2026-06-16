@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "field_name": "isin",
+  "description": "Extract the ISIN value from the selected region.",
+  "value_regexes": [
+    "\\bISIN(?:\\s+(?:No\\.?|Number))?\\s*:?\\s*([A-Z]{2}[A-Z0-9]{9}\\d)\\b",
+    "\\b([A-Z]{2}[A-Z0-9]{9}\\d)\\b"
+  ]
+}

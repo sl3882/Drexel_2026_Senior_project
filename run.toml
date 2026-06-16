@@ -1,0 +1,81 @@
+# RUN CONFIG
+
+active_profiles = ["payment_calendar", "governing_law"] # Current possible values: payment_calendar, governing_law
+
+[output.types]
+csv = true
+xlsx = true
+txt = true
+review_report = true
+highlighted_html = true
+visual_report = true
+
+[app]
+max_file_limit = 500
+files_per_run = 5
+max_files_per_run = 50
+auto_run_queued_items = false
+
+[logging]
+level = "INFO"
+terminal = true
+file = false
+# file_path = "output/logs/extractor.log"
+# log_dir = "output/logs"
+
+[llm]
+enabled = true
+active_provider = "ollama_cloud"
+max_parallel_requests = 3
+
+[llm.providers.ollama_local]
+type = "ollama"
+model = "qwen3:8b"
+endpoint = "http://localhost:11434"
+temperature = 0.1
+top_p = 0.9
+num_ctx = 8192
+num_predict = 512
+timeout_seconds = 300
+technical_failure_retries = 1
+max_requests_per_extraction = 10
+max_requests_per_run = 100
+max_prompt_chars = 18000
+max_request_bytes = 50000
+
+[llm.providers.ollama_cloud]
+type = "ollama"
+model = "gpt-oss:120b-cloud"
+endpoint = "https://ollama.com"
+api_key = ""
+temperature = 0.1
+top_p = 0.9
+num_ctx = 8192
+num_predict = 512
+think_level = "low"
+timeout_seconds = 300
+technical_failure_retries = 1
+max_requests_per_extraction = 10
+max_requests_per_run = 100
+max_prompt_chars = 18000
+max_request_bytes = 50000
+
+[layers]
+max_layer_runs_per_extraction = 12
+
+[layers.enabled]
+"Partial Search" = true
+"Accuracy Check" = true
+"Reference Mapping" = true
+
+[layers.timeouts_seconds]
+"Entry" = 30
+"Preprocess File" = 60
+"Core Extraction" = 180
+"Partial Search" = 120
+"Accuracy Check" = 120
+"Reference Mapping" = 120
+"Extraction Result" = 30
+
+[output]
+visual_report_record_limit = 10

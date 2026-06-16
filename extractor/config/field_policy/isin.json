@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "field_name": "isin",
+  "description": "ISIN identifier for the security.",
+  "scoring": {
+    "minimum_resolve_score": 0.6,
+    "strong_candidate_score": 0.9,
+    "signals": [
+      {
+        "signal_id": "isin_value_shape",
+        "description": "Candidate region contains an ISIN-shaped 12-character identifier.",
+        "regex": "\\b[A-Z]{2}[A-Z0-9]{9}\\d\\b",
+        "score": 0.1
+      },
+      {
+        "signal_id": "isin_label",
+        "description": "Candidate region contains an explicit ISIN label.",
+        "regex": "\\bISIN(?:\\s+(?:No\\.?|Number))?\\s*(?:[#.:;-]\\s*)?",
+        "score": 0.25
+      },
+      {
+        "signal_id": "isin_label_value_proximity",
+        "description": "ISIN label appears close to an ISIN-shaped value.",
+        "regex": "\\bISIN(?:\\s+(?:No\\.?|Number))?\\s*(?:[#.:;-]\\s*)?.{0,80}?\\b[A-Z]{2}[A-Z0-9]{9}\\d\\b",
+        "score": 0.28
+      },
+      {
+        "signal_id": "direct_isin_label_value",
+        "description": "Candidate has an explicit ISIN label directly attached to the following value.",
+        "regex": "\\bISIN(?:\\s+(?:No\\.?|Number))?\\s*(?:[#.:;-]\\s*){0,3}\\s*[A-Z]{2}[A-Z0-9]{9}\\d\\b",
+        "score": 0.5
+      },
+      {
+        "signal_id": "identifier_table_context",
+        "description": "Candidate region appears in an identifier table or row.",
+        "regex": "\\b(?:CUSIP|ISIN|Common\\s+Code)\\b.{0,180}?\\b(?:CUSIP|ISIN|Common\\s+Code|Description|Principal\\s+Amount)\\b",
+        "score": 0.1
+      }
+    ],
+    "flags": []
+  },
+  "resolution": {
+    "multi_value": {
+      "allowed": true,
+      "max_values": 10,
+      "overflow_reason": "too_many_high_score_isin_candidates"
+    },
+    "sort": [
+      "score_desc",
+      "isin_label_context_desc",
+      "identifier_table_context_desc",
+      "earlier_order_asc"
+    ]
+  }
+}

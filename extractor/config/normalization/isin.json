@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "field_name": "isin",
+  "description": "Normalize extracted ISIN for display.",
+  "rules": [
+    {
+      "rule_id": "remove_spaces_and_hyphens",
+      "regex": "[\\s-]+",
+      "replacement": ""
+    }
+  ]
+}

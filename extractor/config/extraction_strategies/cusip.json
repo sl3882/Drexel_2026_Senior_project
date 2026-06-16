@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "field": "cusip",
+  "description": "Loose candidate-region finders for CUSIP identifiers.",
+  "candidate_finders": [
+    {
+      "strategy_id": "cusip_from_labeled_region",
+      "description": "Capture regions where a CUSIP value appears after an explicit CUSIP label.",
+      "search_mode": "regex_near_label",
+      "search_region": "all_blocks",
+      "label_patterns": [
+        "\\bCUSIP(?:\\s*(?:No\\.?|Number)\\b|\\b)\\s*\\.?:?",
+        "\\bCUSIP\\s*/\\s*ISIN\\b"
+      ],
+      "match_regexes": [
+        "([A-Z0-9]{6}[\\s-]?[A-Z0-9]{2}[\\s-]?\\d)\\b"
+      ],
+      "relation": "same_block_after_label",
+      "window_chars": 180,
+      "candidate_kind": "labeled_identifier_region",
+      "base_reason": "cusip_from_labeled_region",
+      "priority": 100
+    },
+    {
+      "strategy_id": "cusip_loose_identifier_shape",
+      "description": "Capture loose CUSIP-shaped values in early document regions for review and learning.",
+      "search_mode": "block_regex",
+      "search_region": "first_120_blocks",
+      "match_regexes": [
+        "\\b([A-Z0-9]{6}[\\s-]?[A-Z0-9]{2}[\\s-]?\\d)\\b"
+      ],
+      "candidate_kind": "loose_identifier_shape",
+      "base_reason": "cusip_loose_identifier_shape",
+      "priority": 10
+    }
+  ]
+}

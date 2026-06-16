@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "field_name": "maturity_date",
+  "display_name": "Maturity",
+  "target": "Maturity date or due year",
+  "task": "Extract the maturity date or due year of the security. Prefer a full stated maturity date when available; use a year-only value only when it comes from a security title such as Notes due 2035 and no fuller maturity date is present in the excerpt. Do not return issue dates, original issue dates, indenture dates, amendment dates, redemption dates, call dates, record dates, payment dates, or historical dates. If no maturity value is present in the excerpt, return absent.",
+  "candidate_limit": 10,
+  "excerpt": {
+    "window_char_budget": 1000,
+    "max_excerpt_chars": 5500
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "field_name": "issuer_name",
+  "description": "Normalize extracted issuer legal name.",
+  "rules": [
+    {
+      "rule_id": "collapse_whitespace",
+      "regex": "\\s+",
+      "replacement": " "
+    },
+    {
+      "rule_id": "remove_leading_preposition_noise",
+      "regex": "^(?:TO|To|to|BY|By|by|FROM|From|from|AND|And|and)\\s+",
+      "replacement": ""
+    },
+    {
+      "rule_id": "remove_trailing_issuer_role",
+      "regex": "\\s*,?\\s+(?:as|the)\\s+(?:Issuer|Company)\\b.*$",
+      "replacement": ""
+    },
+    {
+      "rule_id": "normalize_comma_spacing",
+      "regex": "\\s*,\\s*",
+      "replacement": ", "
+    },
+    {
+      "rule_id": "trim_leading_punctuation",
+      "regex": "^[\\s:;,.\\-]+",
+      "replacement": ""
+    },
+    {
+      "rule_id": "trim_trailing_punctuation",
+      "regex": "[\\s:;,]+$",
+      "replacement": ""
+    }
+  ]
+}

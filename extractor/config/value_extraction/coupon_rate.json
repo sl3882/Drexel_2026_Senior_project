@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "field_name": "coupon_rate",
+  "description": "Extract the percentage coupon value from the selected region.",
+  "value_regexes": [
+    "(\\d+(?:\\.\\d+)?\\s*%)"
+  ]
+}

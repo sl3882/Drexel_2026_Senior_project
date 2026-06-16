@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "field_name": "security_description",
+  "display_name": "Security Description",
+  "target": "Security name",
+  "task": "Extract the formal title/name of the security. Prefer a complete title that includes rate, instrument type, series, lien or seniority wording, and due year when those are part of the title. You may return a smaller sub-snippet from the excerpt if the surrounding text contains extra sentence material. Do not return amendment descriptions, consent solicitation text, indenture references, generic Securities/Notes wording, trustee text, or unrelated clause text. If no security title is present in the excerpt, return absent.",
+  "candidate_limit": 10,
+  "excerpt": {
+    "window_char_budget": 1000,
+    "max_excerpt_chars": 5500
+  }
+}

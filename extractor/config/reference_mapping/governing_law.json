@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "mapping_name": "governing_law",
+  "description": "Map extracted governing-law jurisdiction references to Bloomberg-style governing law codes.",
+  "location_mapping": {
+    "Alabama": "US-AL",
+    "Alaska": "US-AK",
+    "Arizona": "US-AZ",
+    "Arkansas": "US-AR",
+    "California": "US-CA",
+    "Colorado": "US-CO",
+    "Connecticut": "US-CT",
+    "Delaware": "US-DE",
+    "District of Columbia": "US-DC",
+    "Florida": "US-FL",
+    "Georgia": "US-GA",
+    "Hawaii": "US-HI",
+    "Idaho": "US-ID",
+    "Illinois": "US-IL",
+    "Indiana": "US-IN",
+    "Iowa": "US-IA",
+    "Kansas": "US-KS",
+    "Kentucky": "US-KY",
+    "Louisiana": "US-LA",
+    "Maine": "US-ME",
+    "Maryland": "US-MD",
+    "Massachusetts": "US-MA",
+    "Michigan": "US-MI",
+    "Minnesota": "US-MN",
+    "Mississippi": "US-MS",
+    "Missouri": "US-MO",
+    "Montana": "US-MT",
+    "Nebraska": "US-NE",
+    "Nevada": "US-NV",
+    "New Hampshire": "US-NH",
+    "New Jersey": "US-NJ",
+    "New Mexico": "US-NM",
+    "New York": "US-NY",
+    "North Carolina": "US-NC",
+    "North Dakota": "US-ND",
+    "Ohio": "US-OH",
+    "Oklahoma": "US-OK",
+    "Oregon": "US-OR",
+    "Pennsylvania": "US-PA",
+    "Rhode Island": "US-RI",
+    "South Carolina": "US-SC",
+    "South Dakota": "US-SD",
+    "Tennessee": "US-TN",
+    "Texas": "US-TX",
+    "Utah": "US-UT",
+    "Vermont": "US-VT",
+    "Virginia": "US-VA",
+    "Washington": "US-WA",
+    "West Virginia": "US-WV",
+    "Wisconsin": "US-WI",
+    "Wyoming": "US-WY",
+    "State of New York": "US-NY",
+    "Laws of the State of New York": "US-NY",
+    "State of Delaware": "US-DE",
+    "Laws of the State of Delaware": "US-DE",
+    "Commonwealth of Pennsylvania": "US-PA",
+    "Laws of the Commonwealth of Pennsylvania": "US-PA",
+    "United States": "US",
+    "United States of America": "US",
+    "England": "EN",
+    "English Law": "EN",
+    "England and Wales": "EN",
+    "Laws of England and Wales": "EN",
+    "Germany": "DE",
+    "German Law": "DE",
+    "Federal Republic of Germany": "DE",
+    "Canada": "CA",
+    "Ontario": "CA-ON",
+    "Province of Ontario": "CA-ON",
+    "Quebec": "CA-QC",
+    "Province of Quebec": "CA-QC",
+    "British Columbia": "CA-BC",
+    "Province of British Columbia": "CA-BC",
+    "Australia": "AU",
+    "New South Wales": "AU-NSW",
+    "Hong Kong": "HK",
+    "Japan": "JP",
+    "Luxembourg": "LU",
+    "Singapore": "SG",
+    "Switzerland": "CH",
+    "Ireland": "IE",
+    "France": "FR",
+    "Netherlands": "NL",
+    "The Netherlands": "NL",
+    "Italy": "IT",
+    "Spain": "ES"
+  },
+  "jurisdictions": [
+    {
+      "canonical_name": "New York",
+      "code": "US-NY",
+      "aliases": [
+        "New York",
+        "State of New York",
+        "Laws of the State of New York"
+      ]
+    },
+    {
+      "canonical_name": "Delaware",
+      "code": "US-DE",
+      "aliases": [
+        "Delaware",
+        "State of Delaware",
+        "Laws of the State of Delaware"
+      ]
+    },
+    {
+      "canonical_name": "Pennsylvania",
+      "code": "US-PA",
+      "aliases": [
+        "Pennsylvania",
+        "Commonwealth of Pennsylvania",
+        "Laws of the Commonwealth of Pennsylvania"
+      ]
+    },
+    {
+      "canonical_name": "England",
+      "code": "EN",
+      "aliases": [
+        "England",
+        "English Law",
+        "England and Wales",
+        "Laws of England and Wales"
+      ]
+    },
+    {
+      "canonical_name": "Germany",
+      "code": "DE",
+      "aliases": [
+        "Germany",
+        "German Law",
+        "Federal Republic of Germany"
+      ]
+    },
+    {
+      "canonical_name": "Canada",
+      "code": "CA",
+      "aliases": [
+        "Canada"
+      ]
+    }
+  ]
+}

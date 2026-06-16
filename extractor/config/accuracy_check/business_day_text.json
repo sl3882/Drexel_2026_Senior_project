@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "field_name": "business_day_text",
+  "display_name": "Business Day Definition",
+  "target": "Definition of Business Day or Legal Holiday",
+  "task": "Check whether the selected value is a definition of Business Day, or a Legal Holiday definition used by Business Day. Return valid only if the excerpt explains which days count or do not count, such as weekends, holidays, bank closures, market closures, or place-of-payment closures. Return invalid for clauses that only shift payment to the next Business Day, extend due dates, or describe interest accrual.",
+  "excerpt": {
+    "window_char_budget": 1800,
+    "max_excerpt_chars": 4500
+  }
+}

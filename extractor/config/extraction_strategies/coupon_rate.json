@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "field": "coupon_rate",
+  "description": "Loose candidate finders for stated coupon or interest rates.",
+  "candidate_finders": [
+    {
+      "strategy_id": "coupon_from_security_title",
+      "description": "Capture percentage rates embedded in security titles.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "%",
+        "notes due",
+        "capital notes"
+      ],
+      "match_regexes": [
+        "(\\d+(?:\\.\\d+)?%)\\s+(?:(?:First|Second)\\s+Lien\\s+)?(?:Senior\\s+)?(?:Secured\\s+|Unsecured\\s+|Subordinated\\s+)?Notes?\\s+due\\s+\\d{4}",
+        "(\\d+(?:\\.\\d+)?%)\\s+Limited\\s+Recourse\\s+Capital\\s+Notes(?:,?\\s+Series\\s+\\d+)?",
+        "(\\d+(?:\\.\\d+)?%)\\s+Fixed\\s+Rate\\s+Reset\\s+Limited\\s+Recourse\\s+Capital\\s+Notes(?:\\s+Series\\s+\\d+)?"
+      ],
+      "candidate_kind": "security_title_rate",
+      "base_reason": "coupon_from_security_title",
+      "priority": 100
+    },
+    {
+      "strategy_id": "coupon_from_bear_interest_clause",
+      "description": "Capture rates from clauses stating that notes or securities bear interest.",
+      "search_mode": "regex_near_phrase",
+      "search_region": "all_blocks",
+      "phrase_patterns": [
+        "\\b(?:Notes?|Securities)\\b.{0,120}?\\b(?:shall|will)\\s+bear\\s+interest\\b",
+        "\\bbear\\s+interest\\s+at\\s+(?:a\\s+)?(?:rate\\s+of\\s+)?",
+        "\\binterest\\s+at\\s+(?:a\\s+)?rate\\s+of\\b"
+      ],
+      "match_regexes": [
+        "(\\d+(?:\\.\\d+)?%)"
+      ],
+      "direction": "after",
+      "window_chars": 180,
+      "candidate_kind": "interest_clause_rate",
+      "base_reason": "coupon_from_bear_interest_clause",
+      "priority": 90
+    },
+    {
+      "strategy_id": "coupon_from_interest_rate_label",
+      "description": "Capture rates near explicit interest-rate labels.",
+      "search_mode": "regex_near_label",
+      "search_region": "all_blocks",
+      "label_patterns": [
+        "\\bInterest\\s+Rate\\s*:",
+        "\\bRate\\s+of\\s+Interest\\s*:",
+        "\\bCoupon(?:\\s+Rate)?\\s*:",
+        "\\bInitial\\s+Interest\\s+Rate\\s*:"
+      ],
+      "match_regexes": [
+        "^\\s*(\\d+(?:\\.\\d+)?%)"
+      ],
+      "relation": "same_block_after_label",
+      "window_chars": 160,
+      "candidate_kind": "labeled_interest_rate",
+      "base_reason": "coupon_from_interest_rate_label",
+      "priority": 85
+    },
+    {
+      "strategy_id": "coupon_from_per_annum_interest_context",
+      "description": "Capture percentages near interest and per-annum wording.",
+      "search_mode": "regex_near_phrase",
+      "search_region": "all_blocks",
+      "phrase_patterns": [
+        "\\binterest\\b",
+        "\\bper\\s+annum\\b"
+      ],
+      "match_regexes": [
+        "(\\d+(?:\\.\\d+)?%)"
+      ],
+      "direction": "both",
+      "window_chars": 180,
+      "candidate_kind": "interest_context_rate",
+      "base_reason": "coupon_from_per_annum_interest_context",
+      "priority": 50
+    },
+    {
+      "strategy_id": "coupon_loose_percentage_value",
+      "description": "Capture loose percentage values so low-score candidates are visible for review and learning.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "%"
+      ],
+      "match_regexes": [
+        "(\\d+(?:\\.\\d+)?%)"
+      ],
+      "candidate_kind": "loose_percentage",
+      "base_reason": "coupon_loose_percentage_value",
+      "priority": 10
+    }
+  ]
+}

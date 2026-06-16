@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "field_name": "governing_law",
+  "description": "Trim broad governing-law candidates to the actual governing-law sentence or clause.",
+  "value_regexes": [
+    "(?:SECTION\\s+[\\d.]+\\.?\\s*)?(?:Governing\\s+Law|Choice\\s+of\\s+Law)\\s*\\.?\\s*((?:THIS|This|The|Each|All|Any)[^.;]{0,700}\\b(?:shall\\s+be|will\\s+be|is|are)\\s+governed\\s+by\\b[^.;]{0,700}[.;]?)",
+    "((?:THIS|This|The|Each|All|Any)[^.;]{0,700}\\b(?:shall\\s+be|will\\s+be|is|are)\\s+governed\\s+by\\b[^.;]{0,700}[.;]?)",
+    "((?:THIS|This|The|Each|All|Any)[^.;]{0,900}\\b(?:construed|interpreted)\\s+in\\s+accordance\\s+with\\s+(?:the\\s+)?laws?\\s+of\\b[^.;]{0,500}[.;]?)",
+    "([^.;]{0,260}\\b(?:shall\\s+be|will\\s+be|is|are)\\s+governed\\s+by\\s+and\\s+construed\\s+in\\s+accordance\\s+with\\b[^.;]{0,700}[.;]?)",
+    "([^.;]{0,260}\\b(?:construed|interpreted)\\s+in\\s+accordance\\s+with\\s+(?:the\\s+)?laws?\\s+of\\b[^.;]{0,500}[.;]?)"
+  ]
+}

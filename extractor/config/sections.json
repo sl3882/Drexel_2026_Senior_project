@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "sections": {
+    "all_blocks": {
+      "selector_type": "all_blocks"
+    },
+    "first_10_blocks": {
+      "selector_type": "block_slice",
+      "start": 0,
+      "limit": 10
+    },
+    "first_20_blocks": {
+      "selector_type": "block_slice",
+      "start": 0,
+      "limit": 20
+    },
+    "first_40_blocks": {
+      "selector_type": "block_slice",
+      "start": 0,
+      "limit": 40
+    },
+    "first_120_blocks": {
+      "selector_type": "block_slice",
+      "start": 0,
+      "limit": 120
+    }
+  }
+}

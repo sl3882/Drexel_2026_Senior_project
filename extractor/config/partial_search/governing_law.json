@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "field_name": "governing_law",
+  "display_name": "Governing Law",
+  "target": "Governing law clause",
+  "task": "Extract the governing-law clause. Prefer text that states the instrument, indenture, notes, securities, collateral, disposition, or subordination is governed by or construed under a named jurisdiction's law. Include enough clause text to preserve the legal subject and jurisdiction. If no governing-law clause is present in the excerpt, return absent.",
+  "candidate_limit": 10,
+  "excerpt": {
+    "window_char_budget": 1200,
+    "max_excerpt_chars": 6000
+  }
+}

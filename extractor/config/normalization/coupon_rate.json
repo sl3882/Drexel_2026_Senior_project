@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "field_name": "coupon_rate",
+  "description": "Normalize extracted coupon percentage while preserving the percent symbol.",
+  "rules": [
+    {
+      "rule_id": "remove_whitespace",
+      "regex": "\\s+",
+      "replacement": ""
+    }
+  ]
+}

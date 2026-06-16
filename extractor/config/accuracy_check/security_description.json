@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "field_name": "security_description",
+  "display_name": "Security Description",
+  "target": "Security name",
+  "task": "Check whether the selected value is the security or instrument description. It should identify the debt security terms, such as coupon rate, instrument type, series, lien or seniority wording, and due year/date when present. The issuer or company name is a separate field and does not need to be included. Do not return invalid only because the issuer name is outside the selected value. Return invalid if the selected value omits key security terms needed to distinguish the instrument, or if it is amendment text, consent solicitation text, indenture references, generic Securities or Notes wording, trustee text, or unrelated clause text.",
+  "excerpt": {
+    "window_char_budget": 1800,
+    "max_excerpt_chars": 4500
+  }
+}

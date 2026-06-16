@@ -1,0 +1,34 @@
+﻿{
+  "version": 1,
+  "config_name": "definitions",
+  "status": "definition_config",
+  "description": "Stable extraction definitions for candidate-region discovery, field-specific scoring, thresholded resolution, value extraction, and normalization.",
+  "runtime_selected": false,
+  "structure": {
+    "shared": "shared.json",
+    "extraction_profiles": "extraction_profiles.json",
+    "sections": "sections.json",
+    "field_rules": "field_rules.json",
+    "field_policy_dir": "field_policy",
+    "extraction_strategies_dir": "extraction_strategies",
+    "value_extraction_dir": "value_extraction",
+    "normalization_dir": "normalization",
+    "partial_search_dir": "partial_search",
+    "reference_mapping_dir": "reference_mapping"
+  },
+  "pipeline_contract": [
+    "find_loose_candidate_regions",
+    "score_candidate_containing_blocks_with_field_signals",
+    "resolve_best_candidate_region_above_threshold",
+    "extract_value_from_selected_region",
+    "normalize_extracted_value"
+  ],
+  "notes": [
+    "This folder contains stable extraction definitions. Run-specific rules live in root run.toml.",
+    "Loose candidate finders should prefer recall over precision.",
+    "The containing block is the default evidence text for scoring.",
+    "Scoring should be additive and field-specific.",
+    "Resolve thresholds decide whether a candidate region is selected.",
+    "Value extraction runs after region resolution."
+  ]
+}

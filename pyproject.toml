@@ -1,0 +1,103 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "extractor"
+version = "0.1.0"
+description = "SEC exhibit extraction pipeline for payment calendar and governing law data."
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.11"
+dependencies = [
+  "requests>=2.31.0",
+  "beautifulsoup4>=4.12.0",
+  "lxml>=5.0.0",
+  "openpyxl>=3.1.0",
+  "tkinterdnd2>=0.4.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.11.0",
+  "ruff>=0.6.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["extractor*"]
+exclude = ["archive*"]
+
+[tool.setuptools.package-data]
+extractor = [
+  "config/README.md",
+  "config/**/*.json",
+  "reports/visual/report_app/*.css",
+]
+
+[tool.extractor.commands]
+install_dev = "python -m pip install -e .[dev]"
+compile = "python -m py_compile extractor\\__main__.py"
+test = "python -m unittest discover -s tests -t ."
+lint = "python -m ruff check extractor"
+format = "python -m ruff format extractor"
+typecheck = "python -m mypy extractor"
+help_smoke = "python -m extractor --help"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [
+  ".git",
+  ".venv",
+  "archive",
+  "build",
+  "dist",
+  "output",
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.format]
+line-ending = "auto"
+
+[tool.mypy]
+python_version = "3.11"
+files = ["extractor"]
+exclude = ["archive"]
+ignore_missing_imports = true
+check_untyped_defs = false
+disallow_untyped_defs = false
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = [
+  "extractor.app",
+  "extractor.app.*",
+  "extractor.reports",
+  "extractor.reports.*",
+  "extractor.llm",
+  "extractor.llm.*",
+  "extractor.lib.config",
+  "extractor.lib.config.*",
+  "extractor.runtime.config",
+  "extractor.runtime.config.*",
+  "extractor.state",
+  "extractor.state.*",
+  "extractor.text",
+  "extractor.text.*",
+]
+check_untyped_defs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+no_implicit_optional = true
+
+[tool.pylint.main]
+ignore = [".venv", "build", "dist"]
+
+[tool.pylint.messages_control]
+disable = [
+  "missing-module-docstring",
+  "missing-function-docstring",
+  "broad-exception-caught",
+  "missing-class-docstring"
+]

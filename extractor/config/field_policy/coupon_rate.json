@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "field_name": "coupon_rate",
+  "description": "Stated coupon or interest rate for the security.",
+  "scoring": {
+    "minimum_resolve_score": 0.6,
+    "strong_candidate_score": 0.9,
+    "signals": [
+      {
+        "signal_id": "percentage_value",
+        "description": "Candidate is a percentage value.",
+        "regex": "\\b\\d+(?:\\.\\d+)?\\s*%",
+        "score": 0.06
+      },
+      {
+        "signal_id": "coupon_security_title_value",
+        "description": "Candidate appears as the coupon in a specific security title.",
+        "scope": "local_evidence",
+        "regex": "\\b\\d+(?:\\.\\d+)?\\s*%\\s+(?:(?:First|Second)\\s+Lien\\s+)?(?:Senior\\s+)?(?:Secured\\s+|Unsecured\\s+|Subordinated\\s+)?Notes?\\s+due\\s+\\d{4}\\b",
+        "score": 0.44
+      },
+      {
+        "signal_id": "security_title_notes_due",
+        "description": "Candidate appears in a notes-due security title.",
+        "regex": "\\b(?:(?:First|Second)\\s+Lien\\s+)?(?:Senior\\s+)?(?:Secured\\s+|Unsecured\\s+|Subordinated\\s+)?Notes?\\s+due\\s+\\d{4}\\b",
+        "score": 0.18
+      },
+      {
+        "signal_id": "capital_notes_title",
+        "description": "Candidate appears in a Limited Recourse Capital Notes title.",
+        "regex": "\\b(?:Fixed\\s+Rate\\s+Reset\\s+)?Limited\\s+Recourse\\s+Capital\\s+Notes\\b",
+        "score": 0.2
+      },
+      {
+        "signal_id": "bear_interest_clause",
+        "description": "Candidate appears in a clause stating that notes or securities bear interest.",
+        "regex": "\\b(?:Notes?|Securities)\\b.{0,140}?\\b(?:shall|will)\\s+bear\\s+interest\\b|\\bbear\\s+interest\\b",
+        "score": 0.22
+      },
+      {
+        "signal_id": "interest_rate_label",
+        "description": "Candidate appears near an explicit interest-rate or coupon label.",
+        "regex": "\\b(?:Interest\\s+Rate|Rate\\s+of\\s+Interest|Coupon(?:\\s+Rate)?|Initial\\s+Interest\\s+Rate)\\s*:",
+        "score": 0.26
+      },
+      {
+        "signal_id": "direct_interest_rate_label_value",
+        "description": "Candidate is directly attached to an explicit interest-rate or coupon label.",
+        "regex": "\\b(?:Interest\\s+Rate|Rate\\s+of\\s+Interest|Coupon(?:\\s+Rate)?|Initial\\s+Interest\\s+Rate)\\s*:?\\s*(?:\\|\\s*)?\\d+(?:\\.\\d+)?\\s*%",
+        "score": 0.38
+      },
+      {
+        "signal_id": "interest_rate_label_with_per_annum",
+        "description": "Candidate appears in an explicit interest-rate label with per-annum wording.",
+        "regex": "\\b(?:Interest\\s+Rate|Rate\\s+of\\s+Interest|Coupon(?:\\s+Rate)?|Initial\\s+Interest\\s+Rate)\\s*:?\\s*(?:\\|\\s*)?\\d+(?:\\.\\d+)?\\s*%\\s*(?:per\\s+annum)?\\b",
+        "score": 0.34
+      },
+      {
+        "signal_id": "terms_table_interest_rate_row",
+        "description": "Candidate appears in a terms-table style interest-rate row.",
+        "regex": "\\b(?:following\\s+terms\\s+apply|terms\\s+apply|this\\s+Security)\\b.{0,260}?\\bInterest\\s+Rate\\s*:?\\s*(?:\\|\\s*)?\\d+(?:\\.\\d+)?\\s*%",
+        "score": 0.12
+      },
+      {
+        "signal_id": "interest_rate_of_language",
+        "description": "Candidate appears near interest-at-the-rate-of language.",
+        "regex": "\\binterest\\b.{0,120}?\\b(?:rate\\s+of|at\\s+(?:a\\s+)?rate\\s+of)\\b",
+        "score": 0.16
+      },
+      {
+        "signal_id": "per_annum_context",
+        "description": "Candidate appears with per-annum interest context.",
+        "regex": "\\bper\\s+annum\\b",
+        "score": 0.1
+      },
+      {
+        "signal_id": "fixed_rate_context",
+        "description": "Candidate appears near fixed-rate or initial-interest-rate wording.",
+        "regex": "\\b(?:fixed\\s+rate|fixed\\s+rate\\s+reset|initial\\s+interest\\s+rate)\\b",
+        "score": 0.08
+      },
+      {
+        "signal_id": "interest_payment_schedule_context",
+        "description": "Candidate appears with interest-payment schedule wording.",
+        "regex": "\\bpayable\\s+(?:semi-annually|annually|quarterly|monthly)\\b",
+        "score": 0.07
+      }
+    ],
+    "flags": []
+  },
+  "resolution": {
+    "multi_value": {
+      "allowed": true,
+      "max_values": 10,
+      "overflow_reason": "too_many_high_score_coupon_candidates"
+    },
+    "sort": [
+      "score_desc",
+      "security_title_context_desc",
+      "interest_clause_context_desc",
+      "label_context_desc",
+      "earlier_order_asc"
+    ]
+  }
+}

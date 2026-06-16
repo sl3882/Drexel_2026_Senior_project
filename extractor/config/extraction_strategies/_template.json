@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "field": "example_field",
+  "description": "Loose candidate finders for the field. These should create possible candidates, not decide correctness.",
+  "candidate_finders": [
+    {
+      "strategy_id": "example_loose_keyword_context",
+      "description": "Capture nearby text around a broad field keyword.",
+      "search_mode": "keyword_context",
+      "search_region": "all_blocks",
+      "keywords": [
+        "example"
+      ],
+      "context": {
+        "direction": "both",
+        "window_chars": 240,
+        "return": "context_window"
+      },
+      "candidate_kind": "loose_context",
+      "base_reason": "loose_keyword_context",
+      "priority": 10
+    },
+    {
+      "strategy_id": "example_value_shape",
+      "description": "Capture values that match the field's broad value shape.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "example"
+      ],
+      "prefilter_mode": "any",
+      "source_filters": {
+        "max_text_length": 0,
+        "reject_sentence_like": false
+      },
+      "match_regexes": [
+        "(example)"
+      ],
+      "candidate_kind": "value_shape",
+      "base_reason": "loose_value_shape",
+      "priority": 20
+    },
+    {
+      "strategy_id": "example_value_near_label",
+      "description": "Capture values near a field label.",
+      "search_mode": "regex_near_label",
+      "search_region": "all_blocks",
+      "label_patterns": [
+        "Example\\s*:"
+      ],
+      "match_regexes": [
+        "^\\s*(example)"
+      ],
+      "relation": "same_block_after_label",
+      "window_chars": 180,
+      "candidate_kind": "labeled_value",
+      "base_reason": "loose_labeled_value",
+      "priority": 30
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "mapping_name": "calendar",
+  "description": "Map extracted Business Day location references to Bloomberg calendar codes.",
+  "location_mapping": {
+    "New York": "US",
+    "Minneapolis": "US",
+    "London": "EN",
+    "Toronto": "CA",
+    "TARGET2": "TE",
+    "Sydney": "A$",
+    "Hong Kong": "HK",
+    "Tokyo": "JN",
+    "Seoul": "SK",
+    "Dubai": "UA",
+    "Beijing": "CH"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "description": "Central field-level runtime rules for field-specific model accuracy-check gating and score thresholds. Project acceptance requirements live in extraction_profiles.json.",
+  "fields": {
+    "business_day_text": {
+      "accuracy_check_required": true,
+      "minimum_score_without_check": 0.9,
+      "partial_search": {
+        "enabled": true,
+        "below_score": 0.6
+      }
+    },
+    "security_description": {
+      "accuracy_check_required": true,
+      "minimum_score_without_check": 0.95,
+      "partial_search": {
+        "enabled": true,
+        "below_score": 0.6
+      }
+    },
+    "issuer_name": {
+      "accuracy_check_required": true,
+      "minimum_score_without_check": 0.9,
+      "partial_search": {
+        "enabled": true,
+        "below_score": 0.6
+      }
+    },
+    "maturity_date": {
+      "accuracy_check_required": true,
+      "minimum_score_without_check": 0.95,
+      "partial_search": {
+        "enabled": true,
+        "below_score": 0.6
+      }
+    },
+    "coupon_rate": {
+      "accuracy_check_required": false,
+      "minimum_score_without_check": null,
+      "partial_search": {
+        "enabled": false,
+        "below_score": null
+      }
+    },
+    "cusip": {
+      "accuracy_check_required": false,
+      "minimum_score_without_check": null,
+      "partial_search": {
+        "enabled": false,
+        "below_score": null
+      }
+    },
+    "isin": {
+      "accuracy_check_required": false,
+      "minimum_score_without_check": null,
+      "partial_search": {
+        "enabled": false,
+        "below_score": null
+      }
+    },
+    "issue_size": {
+      "accuracy_check_required": true,
+      "minimum_score_without_check": null,
+      "partial_search": {
+        "enabled": true,
+        "below_score": 0.6
+      }
+    },
+    "governing_law": {
+      "accuracy_check_required": true,
+      "minimum_score_without_check": 0.9,
+      "partial_search": {
+        "enabled": true,
+        "below_score": 0.6
+      }
+    }
+  }
+}

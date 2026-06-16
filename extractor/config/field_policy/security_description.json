@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "field_name": "security_description",
+  "description": "Security title or description, such as the note series and maturity.",
+  "scoring": {
+    "minimum_resolve_score": 0.6,
+    "strong_candidate_score": 0.9,
+    "signals": [
+      {
+        "signal_id": "coupon_rate_in_title",
+        "description": "Candidate contains a coupon percentage as part of the security title.",
+        "scope": "value",
+        "regex": "\\b\\d+(?:\\.\\d+)?\\s*%",
+        "score": 0.15
+      },
+      {
+        "signal_id": "descriptor_rich_coupon_debt_title",
+        "description": "Candidate contains a coupon plus recurring debt-title descriptors before the instrument noun and due date.",
+        "scope": "value",
+        "regex": "\\b\\d+(?:\\.\\d+)?\\s*%\\s+(?:(?i:First|Second)\\s+(?i:Lien)\\s+)?(?:(?i:Convertible|Exchangeable|Senior|Junior|Secured|Unsecured|Subordinated|Guaranteed|Guarantee|Priority|Fixed[-\\s]+Rate|Floating[-\\s]+Rate|Fixed[-\\s]+to[-\\s]+Fixed|Reset|Rate)\\s+)*(?i:Notes?|Bonds?|Debentures?)\\s+(?i:due)\\s+(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}|20\\d{2}|21\\d{2})\\b",
+        "score": 0.4
+      },
+      {
+        "signal_id": "notes_due_year_title",
+        "description": "Candidate contains a notes, bonds, or debentures due-year title.",
+        "scope": "value",
+        "regex": "\\b(?:(?:First|Second)\\s+Lien\\s+)?(?:Senior\\s+)?(?:Secured\\s+|Unsecured\\s+|Subordinated\\s+)?(?:Notes?|Bonds?|Debentures?)\\s+due\\s+(?:20\\d{2}|21\\d{2})\\b",
+        "score": 0.38
+      },
+      {
+        "signal_id": "notes_due_full_date_title",
+        "description": "Candidate contains a notes, bonds, or debentures title with a full month-name due date.",
+        "scope": "value",
+        "regex": "\\b(?:(?:First|Second)\\s+Lien\\s+)?(?:Senior\\s+)?(?:Secured\\s+|Unsecured\\s+|Subordinated\\s+)?(?:Notes?|Bonds?|Debentures?)\\s+due\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+(?:20\\d{2}|21\\d{2})\\b",
+        "score": 0.34
+      },
+      {
+        "signal_id": "coupon_notes_due_year_title",
+        "description": "Candidate contains the strong coupon plus notes/bonds/debentures due-year security-title form.",
+        "scope": "value",
+        "regex": "\\b\\d+(?:\\.\\d+)?\\s*%\\s+(?:(?:First|Second)\\s+Lien\\s+)?(?:Senior\\s+)?(?:Secured\\s+|Unsecured\\s+|Subordinated\\s+)?(?:Notes?|Bonds?|Debentures?)\\s+due\\s+(?:20\\d{2}|21\\d{2})\\b",
+        "score": 0.34
+      },
+      {
+        "signal_id": "coupon_reset_rate_notes_due_year_title",
+        "description": "Candidate contains a coupon plus fixed-to-fixed reset rate junior/subordinated note title with due year.",
+        "scope": "value",
+        "regex": "\\b\\d+(?:\\.\\d+)?\\s*%\\s+Fixed[-\\s]+to[-\\s]+Fixed\\s+(?:Reset\\s+)?Rate\\s+(?:Junior\\s+)?(?:Senior\\s+)?(?:Secured\\s+|Unsecured\\s+|Subordinated\\s+)*(?:Notes?|Bonds?|Debentures?)(?:,?\\s+Series\\s+[A-Z0-9-]+)?\\s+due\\s+(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}|20\\d{2}|21\\d{2})\\b",
+        "score": 0.34
+      },
+      {
+        "signal_id": "coupon_notes_due_full_date_title",
+        "description": "Candidate contains the strong coupon plus notes/bonds/debentures full-date security-title form.",
+        "scope": "value",
+        "regex": "\\b\\d+(?:\\.\\d+)?\\s*%\\s+(?:(?:First|Second)\\s+Lien\\s+)?(?:Senior\\s+)?(?:Secured\\s+|Unsecured\\s+|Subordinated\\s+)?(?:Notes?|Bonds?|Debentures?)\\s+due\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+(?:20\\d{2}|21\\d{2})\\b",
+        "score": 0.28
+      },
+      {
+        "signal_id": "issue_size_prefixed_security_title",
+        "description": "Candidate includes an issue-size amount directly before a coupon security title.",
+        "scope": "value",
+        "regex": "^(?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)?\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?\\s+\\d+(?:\\.\\d+)?\\s*%\\s+",
+        "score": 0.12
+      },
+      {
+        "signal_id": "capital_notes_title",
+        "description": "Candidate contains a Limited Recourse Capital Notes title.",
+        "scope": "value",
+        "regex": "\\b(?:Fixed\\s+Rate\\s+Reset\\s+)?Limited\\s+Recourse\\s+Capital\\s+Notes\\b",
+        "score": 0.43
+      },
+      {
+        "signal_id": "series_number_context",
+        "description": "Candidate includes a security series number.",
+        "scope": "value",
+        "regex": "\\bSeries\\s+\\d+\\b",
+        "score": 0.1
+      },
+      {
+        "signal_id": "class_prefix_context",
+        "description": "Candidate includes a class prefix used for structured note tranches.",
+        "scope": "value",
+        "regex": "\\bClass\\s+[A-Z0-9-]+\\b",
+        "score": 0.1
+      },
+      {
+        "signal_id": "asset_backed_notes_title",
+        "description": "Candidate contains an asset-backed notes title.",
+        "scope": "value",
+        "regex": "\\bAsset[-\\s]+Backed\\s+Notes?\\b",
+        "score": 0.18
+      },
+      {
+        "signal_id": "class_coupon_asset_backed_notes_title",
+        "description": "Candidate contains the strong class plus coupon plus asset-backed notes title form.",
+        "scope": "value",
+        "regex": "\\bClass\\s+[A-Z0-9-]+\\s+\\d+(?:\\.\\d+)?\\s*%\\s+.{0,80}?Asset[-\\s]+Backed\\s+Notes?\\b",
+        "score": 0.42
+      },
+      {
+        "signal_id": "maturity_year_context",
+        "description": "Candidate includes a plausible maturity year.",
+        "scope": "value",
+        "regex": "\\b(?:20\\d{2}|21\\d{2})\\b",
+        "score": 0.08
+      },
+      {
+        "signal_id": "priority_or_lien_descriptor",
+        "description": "Candidate includes common debt priority, lien, or security-status descriptors.",
+        "scope": "value",
+        "regex": "\\b(?:First\\s+Lien|Second\\s+Lien|Senior|Secured|Unsecured|Subordinated)\\b",
+        "score": 0.08
+      },
+      {
+        "signal_id": "fixed_rate_reset_context",
+        "description": "Candidate includes fixed-rate reset title wording.",
+        "scope": "value",
+        "regex": "\\bFixed\\s+Rate\\s+Reset\\b",
+        "score": 0.08
+      },
+      {
+        "signal_id": "security_label_context",
+        "description": "Candidate appears near an explicit security-title label.",
+        "regex": "\\b(?:Title\\s+of\\s+(?:the\\s+)?Securities|Description\\s+of\\s+(?:the\\s+)?(?:Notes?|Securities)|Designation|Security|Securities)\\s*:?",
+        "score": 0.14
+      },
+      {
+        "signal_id": "form_or_global_note_context",
+        "description": "Candidate appears near form-of-note or global-note title wording.",
+        "regex": "\\b(?:Form\\s+of|Global\\s+Note|Form\\s+of\\s+Global\\s+Note)\\b",
+        "score": 0.08
+      },
+      {
+        "signal_id": "security_instrument_face_context",
+        "description": "Candidate appears near a heading indicating the face or form of the security instrument.",
+        "scope": "layout_neighborhood",
+        "regex": "\\b(?:Face\\s+of\\s+(?:Security|Note)|Form\\s+of\\s+(?:Security|Note|Global\\s+Note)|Global\\s+Note|Certificate\\s+of\\s+Authentication)\\b",
+        "score": 0.18
+      },
+      {
+        "signal_id": "security_noun_context",
+        "description": "Candidate contains a security noun.",
+        "scope": "value",
+        "regex": "\\b(?:Notes?|Bonds?|Debentures?|Capital\\s+Notes)\\b",
+        "score": 0.04
+      }
+    ],
+    "flags": []
+  },
+  "resolution": {
+    "multi_value": {
+      "allowed": true,
+      "max_values": 10,
+      "overflow_reason": "too_many_high_score_security_candidates"
+    },
+    "sort": [
+      "score_desc",
+      "specificity_desc",
+      "coupon_context_desc",
+      "maturity_year_context_desc",
+      "security_label_context_desc",
+      "preferred_source_desc",
+      "earlier_order_asc"
+    ]
+  }
+}

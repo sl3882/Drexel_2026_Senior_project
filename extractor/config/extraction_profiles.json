@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "description": "Project-level extraction requirements. Active profiles are selected in root run.toml and can be merged by combining their required fields and required reference mappings.",
+  "profiles": {
+    "payment_calendar": {
+      "description": "Payment Calendar Extraction - Fixed Rate Notes Support.",
+      "required_fields": [
+        "business_day_text",
+        "security_description",
+        "issuer_name",
+        "maturity_date"
+      ],
+      "output_fields": [
+        "business_day_text",
+        "security_description",
+        "issuer_name",
+        "maturity_date",
+        "coupon_rate",
+        "issue_size",
+        "cusip",
+        "isin"
+      ],
+      "required_reference_mappings": ["calendar_mapping"]
+    },
+    "governing_law": {
+      "description": "Governing Law Extraction - Fixed Income Support.",
+      "required_fields": [
+        "governing_law",
+        "security_description",
+        "issuer_name",
+        "maturity_date"
+      ],
+      "output_fields": [
+        "governing_law",
+        "security_description",
+        "issuer_name",
+        "maturity_date",
+        "coupon_rate",
+        "issue_size",
+        "cusip",
+        "isin"
+      ],
+      "required_reference_mappings": ["governing_law_mapping"]
+    }
+  }
+}

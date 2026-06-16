@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "field_name": "business_day_text",
+  "description": "Business Day clause used to derive payment calendar locations.",
+  "scoring": {
+    "minimum_resolve_score": 0.6,
+    "strong_candidate_score": 0.9,
+    "signals": [
+      {
+        "signal_id": "business_day_defined_term",
+        "description": "Candidate contains the Business Day defined term.",
+        "regex": "[\"'\\u201c\\u201d]?\\s*Business\\s+Days?\\s*[\"'\\u201c\\u201d]?",
+        "score": 0.13
+      },
+      {
+        "signal_id": "definition_verb",
+        "description": "Business Day wording is followed by definition language.",
+        "regex": "Business\\s+Days?.{0,80}?(?:means|shall\\s+mean|has\\s+the\\s+meaning|shall\\s+have\\s+the\\s+meaning)",
+        "score": 0.2
+      },
+      {
+        "signal_id": "weekend_exclusions",
+        "description": "Candidate excludes Saturday and Sunday.",
+        "applies_to_expanded_evidence": true,
+        "regex": "\\bSaturday\\b.{0,260}?\\bSunday\\b|\\bSunday\\b.{0,260}?\\bSaturday\\b",
+        "score": 0.14
+      },
+      {
+        "signal_id": "day_exclusion_form",
+        "description": "Candidate uses the common any-day/each-day exclusion form.",
+        "regex": "\\b(?:any|each)\\s+(?:calendar\\s+)?day\\b.{0,160}?\\b(?:other\\s+than|not\\s+a|that\\s+is\\s+not|neither)\\b",
+        "score": 0.08
+      },
+      {
+        "signal_id": "holiday_or_legal_holiday",
+        "description": "Candidate mentions holiday closure language.",
+        "applies_to_expanded_evidence": true,
+        "regex": "\\b(?:holiday|legal\\s+holiday)\\b",
+        "score": 0.08
+      },
+      {
+        "signal_id": "bank_or_financial_institution",
+        "description": "Candidate mentions banks or banking institutions.",
+        "applies_to_expanded_evidence": true,
+        "regex": "\\b(?:banking\\s+institution(?:s)?|commercial\\s+banks?|banks?|Federal\\s+Reserve\\s+Bank)\\b",
+        "score": 0.14
+      },
+      {
+        "signal_id": "closure_authority",
+        "description": "Candidate contains authorized/required/obligated closure authority language.",
+        "applies_to_expanded_evidence": true,
+        "regex": "\\b(?:authorized|required|obligated)\\b.{0,180}?\\b(?:close|closed|remain\\s+closed)\\b",
+        "score": 0.14
+      },
+      {
+        "signal_id": "open_or_closed_for_business",
+        "description": "Candidate describes banks, markets, or systems being open or closed for business, settlement, or dealings.",
+        "applies_to_expanded_evidence": true,
+        "regex": "\\b(?:open\\s+for\\s+(?:general\\s+)?business|not\\s+open\\s+for\\s+(?:general\\s+)?business|open\\s+for\\s+settlement|open\\s+for\\s+dealings|closed|close|remain\\s+closed)\\b",
+        "score": 0.14
+      },
+      {
+        "signal_id": "law_regulation_executive_order",
+        "description": "Candidate includes law/regulation/executive-order closure source language.",
+        "applies_to_expanded_evidence": true,
+        "regex": "\\bby\\s+law(?:,\\s*regulation)?(?:,?\\s+or\\s+executive\\s+order)?\\b",
+        "score": 0.07
+      },
+      {
+        "signal_id": "specific_named_location_context",
+        "description": "Candidate ties the closure rule to a specific named jurisdiction or location.",
+        "applies_to_expanded_evidence": true,
+        "regex": "\\b(?:Borough|City|State|Province|Jurisdiction|Country|Commonwealth|Territory|District)\\s+of\\s+[A-Z][A-Za-z'.-]*(?:\\s+[A-Z][A-Za-z'.-]*){0,5}\\b",
+        "score": 0.05
+      },
+      {
+        "signal_id": "comma_separated_named_location_context",
+        "description": "Candidate ties the calendar rule to a concrete comma-separated place name.",
+        "applies_to_expanded_evidence": true,
+        "regex": "\\b[A-Z][A-Za-z'.-]*(?:\\s+[A-Z][A-Za-z'.-]*){0,3},\\s+[A-Z][A-Za-z'.-]*(?:\\s+[A-Z][A-Za-z'.-]*){0,3}\\b",
+        "score": 0.05
+      },
+      {
+        "signal_id": "payment_or_settlement_system",
+        "description": "Candidate refers to payment, settlement, TARGET, or foreign-exchange market availability.",
+        "regex": "\\b(?:TARGET2?|TARGET\\s+Settlement\\s+Day|payment\\s+system|settlement\\s+system|Trans-European\\s+Automated|foreign\\s+exchange\\s+markets?)\\b",
+        "score": 0.1
+      },
+      {
+        "signal_id": "legal_holiday_definition",
+        "description": "Candidate is a Legal Holiday definition that can serve as the business-day calendar source.",
+        "applies_to_expanded_evidence": true,
+        "regex": "\\bLegal\\s+Holiday\\b.{0,120}?\\b(?:is|means|shall\\s+mean)\\b",
+        "score": 0.14
+      }
+    ],
+    "flags": [
+      {
+        "flag_id": "place_of_payment_unknown_location",
+        "description": "Candidate depends on place-of-payment jurisdiction that cannot be mapped from the clause itself.",
+        "type": "warning",
+        "regex": "\\b(?:place\\s+of\\s+payment|(?:jurisdiction|state|country|province|territory|laws?)\\s+of\\s+the\\s+place\\s+of\\s+payment|at\\s+a\\s+place\\s+of\\s+payment)\\b"
+      }
+    ]
+  },
+  "resolution": {
+    "multi_value": {
+      "allowed": true,
+      "max_values": 10,
+      "overflow_reason": "too_many_high_score_business_day_candidates"
+    },
+    "sort": [
+      "score_desc",
+      "definition_verb_near_business_day_desc",
+      "mapped_location_count_desc",
+      "source_specificity_desc",
+      "earlier_order_asc"
+    ]
+  },
+  "definition_expansion": {
+    "enabled": true,
+    "expansions": [
+      {
+        "expansion_id": "business_day_to_legal_holiday_definition",
+        "description": "If the Business Day definition delegates calendar meaning to Legal Holiday, append the Legal Holiday definition as expanded evidence.",
+        "trigger_regex": "\\bBusiness\\s+Days?\\b.{0,220}?\\b(?:other\\s+than|not\\s+a|that\\s+is\\s+not|neither)\\s+(?:a\\s+)?Legal\\s+Holiday\\b",
+        "definition_regexes": [
+          "((?:\\bA\\s+)?[\"'\\u201c\\u201d]?\\s*Legal\\s+Holiday\\s*[\"'\\u201c\\u201d]?\\s+(?:is|means|shall\\s+mean)\\b[^.]*\\.(?:\\s*[^.]*\\bLegal\\s+Holiday\\b[^.]*\\.)?)"
+        ],
+        "reason": "expanded_with_legal_holiday_definition"
+      }
+    ]
+  }
+}

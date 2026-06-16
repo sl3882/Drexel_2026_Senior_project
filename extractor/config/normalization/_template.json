@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "field_name": "example_field",
+  "description": "Normalize the extracted value for final output.",
+  "rules": [
+    {
+      "rule_id": "example_cleanup",
+      "regex": "\\s+",
+      "replacement": " "
+    }
+  ]
+}

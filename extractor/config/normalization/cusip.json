@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "field_name": "cusip",
+  "description": "Normalize extracted CUSIP for display.",
+  "rules": [
+    {
+      "rule_id": "remove_spaces_and_hyphens",
+      "regex": "[\\s-]+",
+      "replacement": ""
+    },
+    {
+      "rule_id": "display_split_after_six",
+      "regex": "^([A-Z0-9]{6})([A-Z0-9]{3})$",
+      "replacement": "\\1 \\2"
+    }
+  ]
+}

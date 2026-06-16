@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "field": "business_day_text",
+  "description": "Loose candidate finders for Business Day calendar clauses.",
+  "candidate_finders": [
+    {
+      "strategy_id": "business_day_definition_clause",
+      "description": "Capture direct Business Day definition clauses, including means and shall mean wording.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "business day"
+      ],
+      "match_regexes": [
+        "([\"'\\u201c\\u201d]?\\s*Business\\s+Days?\\s*[\"'\\u201c\\u201d]?\\s+(?:means|shall\\s+mean|has\\s+the\\s+meaning|shall\\s+have\\s+the\\s+meaning)\\b.{0,1200})"
+      ],
+      "candidate_kind": "definition_clause",
+      "base_reason": "business_day_definition_clause",
+      "priority": 100
+    },
+    {
+      "strategy_id": "business_day_bank_closure_clause",
+      "description": "Capture Business Day clauses supported by banking-institution closure language.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "business day",
+        "banking institutions"
+      ],
+      "match_regexes": [
+        "([\"'\\u201c\\u201d]?\\s*Business\\s+Days?\\s*[\"'\\u201c\\u201d]?\\b.{0,700}?banking\\s+institutions\\b.{0,260}?(?:authorized|required|obligated)\\b.{0,180}?\\b(?:close|closed|remain\\s+closed)\\b)"
+      ],
+      "candidate_kind": "bank_closure_clause",
+      "base_reason": "business_day_bank_closure_clause",
+      "priority": 95
+    },
+    {
+      "strategy_id": "business_day_weekend_holiday_clause",
+      "description": "Capture Business Day clauses supported by weekend and holiday language.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "business day",
+        "saturday",
+        "sunday"
+      ],
+      "match_regexes": [
+        "([\"'\\u201c\\u201d]?\\s*Business\\s+Days?\\s*[\"'\\u201c\\u201d]?\\b.{0,700}?Saturday\\b.{0,220}?Sunday\\b.{0,260}?(?:holiday|legal\\s+holiday|banking\\s+day|banking\\s+institutions)\\b)"
+      ],
+      "candidate_kind": "weekend_holiday_clause",
+      "base_reason": "business_day_weekend_holiday_clause",
+      "priority": 90
+    },
+    {
+      "strategy_id": "legal_holiday_definition_clause",
+      "description": "Capture Legal Holiday definitions that can carry the calendar rule when Business Day delegates to Legal Holiday.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "legal holiday"
+      ],
+      "match_regexes": [
+        "((?:\\bA\\s+)?[\"'\\u201c\\u201d]?\\s*Legal\\s+Holiday\\s*[\"'\\u201c\\u201d]?\\s+(?:is|means|shall\\s+mean)\\b[^.]*\\.(?:\\s*[^.]*\\bLegal\\s+Holiday\\b[^.]*\\.)?)"
+      ],
+      "candidate_kind": "linked_definition_clause",
+      "base_reason": "legal_holiday_definition_clause",
+      "priority": 85
+    },
+    {
+      "strategy_id": "business_day_keyword_context",
+      "description": "Capture low-score context around Business Day mentions for debugging and future learning.",
+      "search_mode": "keyword_context",
+      "search_region": "all_blocks",
+      "keywords": [
+        "Business Day",
+        "Business Days",
+        "business day",
+        "business days"
+      ],
+      "context": {
+        "direction": "both",
+        "window_chars": 700,
+        "return": "containing_block"
+      },
+      "candidate_kind": "loose_keyword_context",
+      "base_reason": "business_day_keyword_context",
+      "priority": 30
+    }
+  ]
+}

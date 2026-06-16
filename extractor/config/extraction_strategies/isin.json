@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "field": "isin",
+  "description": "Loose candidate-region finders for ISIN identifiers.",
+  "candidate_finders": [
+    {
+      "strategy_id": "isin_from_labeled_region",
+      "description": "Capture regions where an ISIN value appears after an explicit ISIN label.",
+      "search_mode": "regex_near_label",
+      "search_region": "all_blocks",
+      "label_patterns": [
+        "\\bISIN(?:\\s+(?:No\\.?|Number))?\\s*:?",
+        "\\bCUSIP\\s*/\\s*ISIN\\b"
+      ],
+      "match_regexes": [
+        "([A-Z]{2}[A-Z0-9]{9}\\d)\\b"
+      ],
+      "relation": "same_block_after_label",
+      "window_chars": 180,
+      "candidate_kind": "labeled_identifier_region",
+      "base_reason": "isin_from_labeled_region",
+      "priority": 100
+    },
+    {
+      "strategy_id": "isin_from_identifier_table_region",
+      "description": "Capture table or row-like regions containing ISIN headers.",
+      "search_mode": "keyword_context",
+      "search_region": "all_blocks",
+      "keywords": [
+        "ISIN",
+        "ISIN No.",
+        "ISIN Number",
+        "CUSIP/ISIN",
+        "Common Code"
+      ],
+      "context": {
+        "direction": "both",
+        "window_chars": 240,
+        "return": "containing_block"
+      },
+      "candidate_kind": "identifier_table_region",
+      "base_reason": "isin_from_identifier_table_region",
+      "priority": 80
+    },
+    {
+      "strategy_id": "isin_loose_identifier_shape",
+      "description": "Capture loose ISIN-shaped values in early document regions for review and learning.",
+      "search_mode": "block_regex",
+      "search_region": "first_120_blocks",
+      "match_regexes": [
+        "\\b([A-Z]{2}[A-Z0-9]{9}\\d)\\b"
+      ],
+      "candidate_kind": "loose_identifier_shape",
+      "base_reason": "isin_loose_identifier_shape",
+      "priority": 10
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Virtual environments and local environment files
+.venv/
+venv/
+.env
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Local runtime overrides and secrets
+run.local.toml
+
+# Generated extraction outputs
+output/
+
+# Office temporary lock files
+~$*

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "field_name": "issuer_name",
+  "description": "Extract the issuer legal name from the selected issuer region.",
+  "value_regexes": [
+    "\\b(?:Issuer|Company|Registrant|Name\\s+of\\s+Issuer)\\s*:?\\s*([A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,10}\\s*,?\\s*(?i:Inc\\.?|Incorporated|Corp\\.?|Corporation|Company|Ltd\\.?|Limited|LLC|L\\.L\\.C\\.|LP|L\\.P\\.|LLP|L\\.L\\.P\\.|PLC|S\\.A\\.?|N\\.A\\.?|National\\s+Association|Bancorp|Holdings?))\\b",
+    "\\b(?:Issuer|Company|Registrant|Name\\s+of\\s+Issuer)\\s*:?\\s*([A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8}\\s+(?i:Bank)(?:\\s+(?i:of)\\s+[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8})?)\\b",
+    "\\b((?:TO\\s+|BY\\s+|FROM\\s+)?[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,10}\\s*,?\\s*(?i:Inc\\.?|Incorporated|Corp\\.?|Corporation|Company|Ltd\\.?|Limited|LLC|L\\.L\\.C\\.|LP|L\\.P\\.|LLP|L\\.L\\.P\\.|PLC|S\\.A\\.?|N\\.A\\.?|National\\s+Association|Bancorp|Holdings?))\\b\\s*,?\\s+(?:as|the)\\s+(?:Issuer|Company)\\b",
+    "\\b((?:TO\\s+|BY\\s+|FROM\\s+)?[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8}\\s+(?i:Bank)(?:\\s+(?i:of)\\s+[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8})?)\\b\\s*,?\\s+(?:as|the)\\s+(?:Issuer|Company)\\b",
+    "\\b((?:TO\\s+|BY\\s+|FROM\\s+)?[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,10}\\s*,?\\s*(?i:Inc\\.?|Incorporated|Corp\\.?|Corporation|Company|Ltd\\.?|Limited|LLC|L\\.L\\.C\\.|LP|L\\.P\\.|LLP|L\\.L\\.P\\.|PLC|S\\.A\\.?|N\\.A\\.?|National\\s+Association|Bancorp|Holdings?))\\b",
+    "\\b((?:TO\\s+|BY\\s+|FROM\\s+)?[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8}\\s+(?i:Bank)(?:\\s+(?i:of)\\s+[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8})?)\\b"
+  ]
+}

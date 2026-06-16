@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "field_name": "maturity_date",
+  "description": "Normalize extracted maturity date text.",
+  "rules": [
+    {
+      "rule_id": "collapse_whitespace",
+      "regex": "\\s+",
+      "replacement": " "
+    },
+    {
+      "rule_id": "normalize_comma_spacing",
+      "regex": "\\s*,\\s*",
+      "replacement": ", "
+    },
+    {
+      "rule_id": "trim_leading_punctuation",
+      "regex": "^[\\s:;,.\\-]+",
+      "replacement": ""
+    },
+    {
+      "rule_id": "trim_trailing_punctuation",
+      "regex": "[\\s:;,]+$",
+      "replacement": ""
+    }
+  ]
+}

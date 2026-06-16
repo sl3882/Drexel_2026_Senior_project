@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "field_name": "issue_size",
+  "description": "Extract the currency amount from the selected issue-size region.",
+  "value_regexes": [
+    "((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?)",
+    "(\\d{1,3}(?:,\\d{3})+\\s+(?:U\\.S\\.\\s+)?dollars)",
+    "((?:[$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s?\\d+(?:\\.\\d+)?\\s?(?:million|billion))"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "field_name": "issue_size",
+  "description": "Normalize extracted issue-size amount while preserving currency notation.",
+  "rules": [
+    {
+      "rule_id": "collapse_whitespace",
+      "regex": "\\s+",
+      "replacement": " "
+    },
+    {
+      "rule_id": "remove_space_after_currency",
+      "regex": "^([$\\u20ac\\u00a3]|US\\$|C\\$|CA\\$)\\s+(\\d)",
+      "replacement": "\\1\\2"
+    },
+    {
+      "rule_id": "trim_leading_punctuation",
+      "regex": "^[\\s:;,.\\-]+",
+      "replacement": ""
+    },
+    {
+      "rule_id": "trim_trailing_punctuation",
+      "regex": "[\\s:;,]+$",
+      "replacement": ""
+    }
+  ]
+}

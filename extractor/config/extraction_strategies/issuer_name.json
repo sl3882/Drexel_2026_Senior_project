@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "field": "issuer_name",
+  "description": "Loose candidate finders for the issuer legal name.",
+  "candidate_finders": [
+    {
+      "strategy_id": "issuer_from_explicit_issuer_or_company_label",
+      "description": "Capture legal names near explicit issuer, company, or registrant labels.",
+      "search_mode": "regex_near_label",
+      "search_region": "first_120_blocks",
+      "label_patterns": [
+        "\\bIssuer\\s*:?",
+        "\\bRegistrant\\s*:?",
+        "\\bName\\s+of\\s+Issuer\\s*:?"
+      ],
+      "match_regexes": [
+        "^\\s*([A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,10}\\s*,?\\s*(?i:Inc\\.?|Incorporated|Corp\\.?|Corporation|Company|Co\\.?|Ltd\\.?|Limited|LLC|L\\.L\\.C\\.|LP|L\\.P\\.|LLP|L\\.L\\.P\\.|PLC|S\\.A\\.?|N\\.A\\.?|National\\s+Association|Bancorp|Holdings?))\\b",
+        "^\\s*([A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8}\\s+(?i:Bank)(?:\\s+(?i:of)\\s+[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8})?)\\b"
+      ],
+      "relation": "same_block_after_label",
+      "window_chars": 240,
+      "candidate_kind": "labeled_issuer_name",
+      "base_reason": "issuer_from_explicit_issuer_or_company_label",
+      "priority": 100
+    },
+    {
+      "strategy_id": "issuer_from_as_issuer_clause",
+      "description": "Capture the legal name immediately before issuer-role language.",
+      "search_mode": "regex_near_phrase",
+      "search_region": "first_120_blocks",
+      "phrase_patterns": [
+        "\\bas\\s+(?:the\\s+)?Issuer\\b",
+        "\\bthe\\s+Issuer\\b"
+      ],
+      "match_regexes": [
+        "\\b([A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,10}\\s*,?\\s*(?i:Inc\\.?|Incorporated|Corp\\.?|Corporation|Company|Co\\.?|Ltd\\.?|Limited|LLC|L\\.L\\.C\\.|LP|L\\.P\\.|LLP|L\\.L\\.P\\.|PLC|S\\.A\\.?|N\\.A\\.?|National\\s+Association|Bancorp|Holdings?))\\b",
+        "\\b([A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8}\\s+(?i:Bank)(?:\\s+(?i:of)\\s+[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8})?)\\b"
+      ],
+      "direction": "before",
+      "window_chars": 240,
+      "candidate_kind": "issuer_role_entity",
+      "base_reason": "issuer_from_as_issuer_clause",
+      "priority": 95
+    },
+    {
+      "strategy_id": "issuer_from_company_definition",
+      "description": "Capture the entity name from Company or Issuer defined-term language.",
+      "search_mode": "block_regex",
+      "search_region": "first_120_blocks",
+      "match_regexes": [
+        "\\b([A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,10}\\s*,?\\s*(?i:Inc\\.?|Incorporated|Corp\\.?|Corporation|Company|Co\\.?|Ltd\\.?|Limited|LLC|L\\.L\\.C\\.|LP|L\\.P\\.|LLP|L\\.L\\.P\\.|PLC|S\\.A\\.?|N\\.A\\.?|National\\s+Association|Bancorp|Holdings?))\\b\\s*,?\\s+(?:a|an)\\s+[^.]{0,100}?\\(\\s*(?:the\\s+)?[\"'\\u201c\\u201d]?(?:Company|Issuer)[\"'\\u201c\\u201d]?\\s*\\)",
+        "\\b([A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8}\\s+(?i:Bank)(?:\\s+(?i:of)\\s+[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8})?)\\b\\s*,?\\s+(?:a|an)\\s+[^.]{0,100}?\\(\\s*(?:the\\s+)?[\"'\\u201c\\u201d]?(?:Company|Issuer)[\"'\\u201c\\u201d]?\\s*\\)"
+      ],
+      "candidate_kind": "company_definition_entity",
+      "base_reason": "issuer_from_company_definition",
+      "priority": 90
+    },
+    {
+      "strategy_id": "issuer_from_company_definition_obligation_clause",
+      "description": "Capture the issuer from clauses defining Company or Issuer and then stating the payment obligation.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "promises to pay",
+        "promise to pay"
+      ],
+      "match_regexes": [
+        "\\b((?-i:[A-Z0-9])[A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,10}\\s*,?\\s*(?i:Inc\\.?|Incorporated|Corp\\.?|Corporation|Company|Ltd\\.?|Limited|LLC|L\\.L\\.C\\.|LP|L\\.P\\.|LLP|L\\.L\\.P\\.|PLC|S\\.A\\.?|N\\.A\\.?|National\\s+Association|Bancorp|Holdings?))\\b\\s*,?\\s+(?:a|an)\\s+[^.]{0,180}?\\(\\s*(?:hereinafter\\s+called\\s+)?(?:the\\s+)?[\"'\\u201c\\u201d]?(?:Company|Issuer)[\"'\\u201c\\u201d]?[^)]{0,180}\\)[^.]{0,260}?\\b(?:promises|promise)\\s+to\\s+pay\\b",
+        "\\b((?-i:[A-Z0-9])[A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8}\\s+(?i:Bank)(?:\\s+(?i:of)\\s+[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8})?)\\b\\s*,?\\s+(?:a|an)\\s+[^.]{0,180}?\\(\\s*(?:hereinafter\\s+called\\s+)?(?:the\\s+)?[\"'\\u201c\\u201d]?(?:Company|Issuer)[\"'\\u201c\\u201d]?[^)]{0,180}\\)[^.]{0,260}?\\b(?:promises|promise)\\s+to\\s+pay\\b"
+      ],
+      "candidate_kind": "company_definition_obligation_entity",
+      "base_reason": "issuer_from_company_definition_obligation_clause",
+      "priority": 88
+    },
+    {
+      "strategy_id": "issuer_from_top_standalone_legal_name_title",
+      "description": "Capture standalone legal entity names from title lines near the top of the exhibit.",
+      "search_mode": "block_regex",
+      "search_region": "first_40_blocks",
+      "source_filters": {
+        "source_kinds": [
+          "block"
+        ],
+        "block_types": [
+          "title_line"
+        ],
+        "max_text_length": 120,
+        "reject_sentence_like": true
+      },
+      "match_regexes": [
+        "^\\s*((?!THE\\s+COMPANY\\b|THE\\s+ISSUER\\b)(?-i:[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,10}\\s*,?\\s*)(?i:Inc\\.?|Incorporated|Corp\\.?|Corporation|Company|Co\\.?|Ltd\\.?|Limited|LLC|L\\.L\\.C\\.|LP|L\\.P\\.|LLP|L\\.L\\.P\\.|PLC|S\\.A\\.?|N\\.A\\.?|National\\s+Association|Bancorp|Holdings?))\\b\\.?\\s*$",
+        "^\\s*((?!THE\\s+COMPANY\\b|THE\\s+ISSUER\\b)(?-i:[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8}\\s+)(?i:Bank)(?:\\s+(?i:of)\\s+(?-i:[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8}))?)\\b\\.?\\s*$"
+      ],
+      "candidate_kind": "top_standalone_legal_name_title",
+      "base_reason": "issuer_from_top_standalone_legal_name_title",
+      "priority": 86
+    },
+    {
+      "strategy_id": "issuer_from_international_top_standalone_legal_name_title",
+      "description": "Capture standalone international legal entity names from title lines near the top of the exhibit.",
+      "search_mode": "block_regex",
+      "search_region": "first_40_blocks",
+      "source_filters": {
+        "source_kinds": [
+          "block"
+        ],
+        "block_types": [
+          "title_line"
+        ],
+        "max_text_length": 140,
+        "reject_sentence_like": true
+      },
+      "match_regexes": [
+        "^\\s*((?!THE\\s+COMPANY\\b|THE\\s+ISSUER\\b)(?i:[\\wÀ-ÖØ-öø-ÿ&'.-]+(?:\\s+(?:[\\wÀ-ÖØ-öø-ÿ&'.-]+|and|of|the|de|del|la|y)){0,12}\\s*,?\\s*(?:S\\.A\\.B\\.\\s+de\\s+C\\.V\\.?|S\\.A\\.\\s+de\\s+C\\.V\\.?|S\\.\\s+de\\s+R\\.L\\.\\s+de\\s+C\\.V\\.?|S\\.A\\.B\\.?|S\\.A\\.?|N\\.V\\.?|B\\.V\\.?|A\\.G\\.?|GmbH|S\\.p\\.A\\.?|plc)))\\s*$"
+      ],
+      "candidate_kind": "international_legal_name_title",
+      "base_reason": "issuer_from_international_top_standalone_legal_name_title",
+      "priority": 87
+    },
+    {
+      "strategy_id": "issuer_from_promise_to_pay_clause",
+      "description": "Capture the issuer from promise-to-pay security text.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "promises to pay",
+        "promise to pay"
+      ],
+      "match_regexes": [
+        "\\b([A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,10}\\s*,?\\s*(?i:Inc\\.?|Incorporated|Corp\\.?|Corporation|Company|Co\\.?|Ltd\\.?|Limited|LLC|L\\.L\\.C\\.|LP|L\\.P\\.|LLP|L\\.L\\.P\\.|PLC|S\\.A\\.?|N\\.A\\.?|National\\s+Association|Bancorp|Holdings?))\\b\\s+(?:promises|promise)\\s+to\\s+pay",
+        "\\b([A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8}\\s+(?i:Bank)(?:\\s+(?i:of)\\s+[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8})?)\\b\\s+(?:promises|promise)\\s+to\\s+pay"
+      ],
+      "candidate_kind": "promise_to_pay_entity",
+      "base_reason": "issuer_from_promise_to_pay_clause",
+      "priority": 85
+    },
+    {
+      "strategy_id": "issuer_from_uppercase_instrument_face_area",
+      "description": "Capture standalone uppercase legal names in the note face or security-title area.",
+      "search_mode": "block_regex",
+      "search_region": "first_120_blocks",
+      "source_filters": {
+        "source_kinds": [
+          "block"
+        ],
+        "block_types": [
+          "title_line"
+        ],
+        "require_centered": true,
+        "require_all_caps": true,
+        "max_text_length": 120,
+        "reject_sentence_like": true
+      },
+      "match_regexes": [
+        "\\b((?!THE\\s+COMPANY\\b|THE\\s+ISSUER\\b)(?-i:[A-Z0-9][A-Z0-9 .,&'\\-]{1,100}\\s+(?:INC\\.?|INCORPORATED|CORP\\.?|CORPORATION|COMPANY|LTD\\.?|LIMITED|LLC|L\\.L\\.C\\.|LP|L\\.P\\.|LLP|L\\.L\\.P\\.|PLC|S\\.A\\.?|N\\.A\\.?|NATIONAL\\s+ASSOCIATION|BANCORP|HOLDINGS?)))\\b"
+      ],
+      "candidate_kind": "uppercase_instrument_face_entity",
+      "base_reason": "issuer_from_uppercase_instrument_face_area",
+      "priority": 82
+    },
+    {
+      "strategy_id": "issuer_from_references_to_company_clause",
+      "description": "Capture issuer names from clauses saying references to the company refer to an entity.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "references to",
+        "refer to"
+      ],
+      "match_regexes": [
+        "\\breferences\\s+to\\s+[^.]{0,180}?\\brefer\\s+to\\s+([A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,10}\\s*,?\\s*(?i:Inc\\.?|Incorporated|Corp\\.?|Corporation|Company|Co\\.?|Ltd\\.?|Limited|LLC|L\\.L\\.C\\.|LP|L\\.P\\.|LLP|L\\.L\\.P\\.|PLC|S\\.A\\.?|N\\.A\\.?|National\\s+Association|Bancorp|Holdings?))\\b",
+        "\\breferences\\s+to\\s+[^.]{0,180}?\\brefer\\s+to\\s+([A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8}\\s+(?i:Bank)(?:\\s+(?i:of)\\s+[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8})?)\\b"
+      ],
+      "candidate_kind": "references_to_company_entity",
+      "base_reason": "issuer_from_references_to_company_clause",
+      "priority": 75
+    },
+    {
+      "strategy_id": "issuer_from_cover_entity_name",
+      "description": "Capture legal entity names near the beginning of the exhibit.",
+      "search_mode": "block_regex",
+      "search_region": "first_40_blocks",
+      "source_filters": {
+        "max_text_length": 180,
+        "reject_sentence_like": true
+      },
+      "match_regexes": [
+        "^\\s*((?:TO\\s+|BY\\s+|FROM\\s+)?[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,10}\\s*,?\\s*(?i:Inc\\.?|Incorporated|Corp\\.?|Corporation|Company|Co\\.?|Ltd\\.?|Limited|LLC|L\\.L\\.C\\.|LP|L\\.P\\.|LLP|L\\.L\\.P\\.|PLC|S\\.A\\.?|N\\.A\\.?|National\\s+Association|Bancorp|Holdings?))\\b\\.?\\s*$",
+        "^\\s*((?:TO\\s+|BY\\s+|FROM\\s+)?[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8}\\s+(?i:Bank)(?:\\s+(?i:of)\\s+[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8})?)\\b\\.?\\s*$"
+      ],
+      "candidate_kind": "cover_entity_name",
+      "base_reason": "issuer_from_cover_entity_name",
+      "priority": 60
+    },
+    {
+      "strategy_id": "issuer_loose_entity_name_shape",
+      "description": "Capture loose legal-entity names so low-score issuer candidates remain visible.",
+      "search_mode": "block_regex",
+      "search_region": "all_blocks",
+      "prefilter_terms": [
+        "inc",
+        "corp",
+        "corporation",
+        "company",
+        "llc",
+        "l.p",
+        "limited",
+        "bank",
+        "national association",
+        "holdings"
+      ],
+      "source_filters": {
+        "max_text_length": 320,
+        "reject_sentence_like": true
+      },
+      "match_regexes": [
+        "\\b([A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,10}\\s*,?\\s*(?i:Inc\\.?|Incorporated|Corp\\.?|Corporation|Company|Co\\.?|Ltd\\.?|Limited|LLC|L\\.L\\.C\\.|LP|L\\.P\\.|LLP|L\\.L\\.P\\.|PLC|S\\.A\\.?|N\\.A\\.?|National\\s+Association|Bancorp|Holdings?))\\b",
+        "\\b([A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8}\\s+(?i:Bank)(?:\\s+(?i:of)\\s+[A-Z0-9][A-Za-z0-9&'.-]*(?:\\s+(?:[A-Z0-9][A-Za-z0-9&'.-]*|and|of|the)){0,8})?)\\b"
+      ],
+      "candidate_kind": "loose_entity_name",
+      "base_reason": "issuer_loose_entity_name_shape",
+      "priority": 10
+    }
+  ]
+}

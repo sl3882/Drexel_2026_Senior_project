@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "field_name": "example_field",
+  "description": "Extract the exact final value from the selected candidate region.",
+  "value_regexes": [
+    "(example)"
+  ]
+}
